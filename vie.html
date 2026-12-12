@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vie personnelle et organisation 2027</title>
+<meta name="claude:search" content="Suivi d’organisation personnelle en 2027 : tâches récurrentes de maison et de soin de soi avec prochaine date, case Fait, report, tâches à venir et historique, plus une habitude de 5 minutes d’activité physique le matin. Rappels affichés dans la page, sans surcharge. Tons chauds terracotta.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7efe7;--card:#fffaf4;--ink:#38271f;--mute:#85705f;--line:#ead9c9;--acc:#b0583a;--onacc:#fff;--soft:#f0e1d3;--nav:rgba(255,250,244,.93)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1210;--card:#251a16;--ink:#f5e8de;--mute:#b79f90;--line:#3b2b25;--acc:#e3a27c;--onacc:#2a1409;--soft:#2f221d;--nav:rgba(37,26,22,.93)}}
+:root[data-theme="dark"]{--bg:#1a1210;--card:#251a16;--ink:#f5e8de;--mute:#b79f90;--line:#3b2b25;--acc:#e3a27c;--onacc:#2a1409;--soft:#2f221d;--nav:rgba(37,26,22,.93)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nunito Sans",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:18px 16px 110px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}h1{font-size:30px;line-height:1.05}h2{font-size:22px;margin:20px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sub{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 12px}
+.mut{color:var(--mute);font-size:13px}.sp{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);min-height:46px}.it:last-child{border:0}
+label.it{cursor:pointer}.it input[type=checkbox]{position:absolute;opacity:0}.bx{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.it input:checked+.bx{background:var(--acc);border-color:var(--acc)}.it input:checked+.bx::after{content:"✓";color:var(--onacc);font-weight:700}
+.it input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:2px}.tx{flex:1;min-width:0}
+.x{background:none;border:0;color:var(--mute);font-size:19px;cursor:pointer;padding:4px 8px}
+.pill{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer;min-height:36px}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+input[type=text],input[type=number],input[type=date],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input,.add select{flex:1;min-width:110px}.add input[type=number]{flex:0 0 80px;min-width:80px}
+.btn{font:700 15px "Nunito Sans",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:11px 15px;cursor:pointer}.btn.l{background:var(--soft);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dots{display:flex;gap:6px;margin-top:10px}.dots button{flex:1;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:600 13px "Nunito Sans",sans-serif;cursor:pointer}.dots button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.dots button:disabled{opacity:.4;cursor:default}
+.dt{width:136px!important;flex:none;padding:7px 8px!important;font-size:14px}.ed{padding:10px 0;border-bottom:1px solid var(--line)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav div{display:flex;max-width:600px;margin:0 auto}.nav button{flex:1;background:none;border:0;color:var(--mute);font:600 11px "Nunito Sans",sans-serif;padding:9px 0 10px;cursor:pointer}.nav button span{display:block;font-size:20px}.nav button.on{color:var(--acc)}
+.th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer}.back{color:var(--acc);font-size:14px;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:12px 18px;border-radius:99px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25);animation:tp 3.2s ease forwards;max-width:90vw;text-align:center}
+@keyframes tp{0%{opacity:0;transform:translate(-50%,12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.fx{position:fixed;font-size:22px;pointer-events:none;z-index:19;animation:fx 1.6s ease-out forwards}
+@keyframes fx{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),-150px) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.toast{animation-duration:3.2s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="nav" aria-label="Navigation"><div id="nav"></div></nav>
+<script src="sync.js"></script>
+<script>
+var KEY="vie-2027-v1",MAIN="index.html";
+var TABS=[["day","🌿","Aujourd’hui"],["soon","📅","À venir"],["hist","✅","Historique"],["more","✨","Intentions"]];
+var DN=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],WL=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],CE={m:"🏠",s:"🌸",a:"✨"};
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pd(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function addD(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function addM(s,n){var d=pd(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)}
+function nWd(s,wd,inc){var d=pd(s);if(!inc)d.setDate(d.getDate()+1);while(d.getDay()!==wd)d.setDate(d.getDate()+1);return iso(d)}
+function nMl(s,ml,inc){var d=pd(s),m=d.getMonth()+1,y=d.getFullYear();for(var k=inc?0:1;k<40;k++){var mm=((m-1+k)%12)+1,yy=y+Math.floor((m-1+k)/12);if(ml.indexOf(mm)>-1)return yy+"-"+String(mm).padStart(2,"0")+"-01"}}
+function nxt(r,f,ini){if(r.k==="days")return addD(f,r.n);if(r.k==="months")return addM(f,r.n);if(r.k==="wd")return nWd(f,r.wd,ini);if(r.k==="ml")return nMl(f,r.ml,ini);return null}
+var TD=iso(new Date());
+function def(){return{tasks:[
+ {id:"t1",t:"Nettoyage des toilettes",c:"m",r:{k:"days",n:3},next:null},
+ {id:"t2",t:"Grand ménage",c:"m",r:{k:"wd",wd:5},next:nWd(TD,5,true)},
+ {id:"t3",t:"Lavage des habits",c:"m",r:{k:"days",n:15},next:null},
+ {id:"t4",t:"Entretien des cheveux et coiffure",c:"s",r:{k:"months",n:1},next:null},
+ {id:"t5",t:"Changer les brosses à dents",c:"s",r:{k:"months",n:3},next:null},
+ {id:"t6",t:"Renouveler les sous-vêtements (avril et octobre)",c:"s",r:{k:"ml",ml:[4,10]},next:nMl(TD,[4,10],true)}],
+ hist:[],hab:{},ints:[{id:"i1",t:"Mieux gérer mon temps",n:""},{id:"i2",t:"Devenir plus organisée",n:""},{id:"i3",t:"Améliorer mon habillement",n:""},{id:"i4",t:"Développer un style simple, élégant et raffiné",n:""}]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}if(!S)S=def();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){try{var e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},3300);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var E=["✨","🌸","🎉","🌙","💛"];for(var i=0;i<12;i++){var f=document.createElement("span");f.className="fx";f.textContent=E[i%5];f.style.left=(25+Math.random()*50)+"vw";f.style.bottom="140px";f.style.setProperty("--dx",(Math.random()*120-60)+"px");f.style.animationDelay=(i*60)+"ms";document.body.appendChild(f);setTimeout(function(x){x.remove()},2300,f)}}catch(e){}}
+function win(m){try{S.wins=S.wins||[];S.wins.unshift({d:TD,m:m});S.wins=S.wins.slice(0,40)}catch(e){}save();toast(m)}
+function wall(){var w=S.wins||[];return '<h2>🏆 Mes réussites</h2><div class="card">'+(w.length?w.slice(0,10).map(function(x){return '<div class="it"><span class="tx">'+esc(x.m)+'<div class="mut">'+x.d.split("-").reverse().join("/")+'</div></span></div>'}).join(""):'<p class="mut">Tes belles étapes apparaîtront ici.</p>')+'</div>'}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML.replace(/"/g,"&quot;")}
+var tab="day",ED=null,DL=null,PP=null,uid=function(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)};
+function dd(s){return Math.round((pd(s)-pd(TD))/864e5)}
+function fl(s){var d=pd(s);return DN[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]}
+function rel(s){var n=dd(s);return n===0?"aujourd’hui":n===1?"demain":n>1?"dans "+n+" jours":n===-1?"depuis hier":"depuis "+(-n)+" jours"}
+function acts(k){return '<button class="x" data-a="ed" data-k="'+k+'" aria-label="Modifier">✎</button><button class="x" data-a="de" data-k="'+k+'" aria-label="Supprimer">'+(DL===k?'<span style="font-size:12px;color:var(--acc)">Supprimer ?</span>':'×')+'</button>'}
+function editRow(t){return '<div class="ed"><input type="text" id="ed" value="'+esc(t)+'" aria-label="Modifier"><div style="margin-top:8px"><button class="btn" data-a="es">Enregistrer</button> <button class="btn l" data-a="ec">Annuler</button></div></div>'}
+function head(t,s){return '<div class="top"><div><a class="back" href="'+MAIN+'" target="_blank" rel="noopener">← Tableau de bord</a><h1>'+t+'</h1><p class="sub">'+s+'</p></div><button class="th" data-a="th" aria-label="Thème">◐</button></div>'}
+function due(){return S.tasks.filter(function(x){return x.next&&dd(x.next)<=0}).sort(function(a,b){return a.next<b.next?-1:1})}
+function vDay(){var d=pd(TD),h=head("Vie personnelle 🌿",WL[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]);
+ var mo=addD(TD,-((d.getDay()+6)%7)),c=0,dots="";for(var i=0;i<7;i++){var k=addD(mo,i),on=S.hab[k];if(on)c++;dots+='<button class="'+(on?'on':'')+'" data-a="exd" data-d="'+k+'"'+(k>TD?' disabled':'')+' aria-label="'+WL[(i+1)%7]+'">'+"LMMJVSD".charAt(i)+'</button>'}
+ h+='<div class="card"><div class="sp"><b>🧘 5 minutes d’activité au réveil</b><span class="mut">'+c+' jour(s) cette semaine</span></div><label class="it" style="border:0"><input type="checkbox" data-a="ex"'+(S.hab[TD]?' checked':'')+'><span class="bx"></span><span class="tx">Fait ce matin</span></label><div class="dots">'+dots+'</div></div>';
+ var l=due();h+='<h2>À faire</h2>';if(!l.length)h+='<div class="card"><span class="mut">Rien d’urgent aujourd’hui 🌿</span></div>';
+ l.forEach(function(x){var k="t:"+x.id;if(ED===k){h+='<div class="card">'+editRow(x.t)+'</div>';return}
+  h+='<div class="card"><div class="sp"><b>'+CE[x.c]+' '+esc(x.t)+'</b><span>'+acts(k)+'</span></div><div class="mut">'+fl(x.next)+' · '+rel(x.next)+'</div><div style="margin-top:10px"><button class="btn" data-a="dn" data-i="'+x.id+'">✓ Fait</button> <button class="btn l" data-a="ppo" data-i="'+x.id+'">Reporter</button></div>';
+  if(PP===x.id)h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="pill" data-a="pp" data-i="'+x.id+'" data-n="1">Demain</button><button class="pill" data-a="pp" data-i="'+x.id+'" data-n="3">Dans 3 jours</button><button class="pill" data-a="pp" data-i="'+x.id+'" data-n="7">Dans 1 semaine</button><input type="date" class="dt" data-a="ppd" data-i="'+x.id+'" min="'+TD+'" aria-label="Choisir une date"></div>';h+='</div>'});
+ var nx=S.tasks.filter(function(x){return x.next&&dd(x.next)>0}).sort(function(a,b){return a.next<b.next?-1:1})[0];
+ if(nx)h+='<p class="mut">Prochaine tâche : '+esc(nx.t)+' · '+fl(nx.next)+'</p>';return h}
+function vSoon(){var h=head("À venir","Tes prochaines tâches, sans pression"),pl=S.tasks.filter(function(x){return !x.next}),up=S.tasks.filter(function(x){return x.next&&dd(x.next)>0}).sort(function(a,b){return a.next<b.next?-1:1});
+ if(pl.length){h+='<div class="card"><b>À planifier</b><div class="mut">Choisis une date, ou touche « Fait aujourd’hui » si c’est fait.</div>';
+  pl.forEach(function(x){var k="t:"+x.id;if(ED===k){h+=editRow(x.t);return}h+='<div class="it" style="flex-wrap:wrap"><span class="tx"><b>'+esc(x.t)+'</b><div class="mut">'+CE[x.c]+' '+rl(x.r)+'</div></span><input type="date" class="dt" data-a="nd" data-i="'+x.id+'" aria-label="Date"><button class="pill" data-a="dn" data-i="'+x.id+'">Fait aujourd’hui</button>'+acts(k)+'</div>'});h+='</div>'}
+ h+='<div class="card"><b>Prochainement</b>';if(!up.length)h+='<p class="mut">Rien de prévu pour l’instant.</p>';
+ up.forEach(function(x){var k="t:"+x.id;if(ED===k){h+=editRow(x.t);return}h+='<div class="it"><span class="tx"><b>'+esc(x.t)+'</b><div class="mut">'+CE[x.c]+' '+rl(x.r)+' · '+rel(x.next)+'</div></span><input type="date" class="dt" data-a="nd" data-i="'+x.id+'" value="'+x.next+'" aria-label="Date"><button class="pill" data-a="dn" data-i="'+x.id+'" aria-label="Fait">✓</button>'+acts(k)+'</div>'});h+='</div>';
+ var wo=WL.map(function(w,i){return [i,w]}).filter(function(x){return x[0]}).concat([[0,"dimanche"]].slice(0,0));
+ h+='<div class="card"><b>📲 Rappels sur mon téléphone</b><div class="mut" style="margin:4px 0 10px">Un fichier de calendrier (9 h, le jour prévu) à ouvrir avec l’agenda de ton téléphone. Les tâches « à planifier » n’en font pas partie.</div><button class="btn l" data-a="ics">Télécharger le fichier .ics</button></div>';
+ h+='<div class="card"><b>Ajouter une tâche</b><div class="add"><input type="text" id="nt" placeholder="Ex. : appeler ma tante" aria-label="Tâche"></div><div class="add"><select id="nc" aria-label="Catégorie"><option value="m">🏠 Maison</option><option value="s">🌸 Soin de moi</option><option value="a">✨ Autre</option></select><select id="nk" aria-label="Répétition"><option value="once">Une seule fois</option><option value="days">Tous les N jours</option><option value="months">Tous les N mois</option>'+[1,2,3,4,5,6,0].map(function(i){return '<option value="wd'+i+'">Chaque '+WL[i]+'</option>'}).join("")+'</select></div><div class="add"><input type="number" min="1" id="nn" placeholder="N" aria-label="Nombre N"><input type="date" id="nde" aria-label="Première date"><button class="btn" data-a="at">Ajouter</button></div><div class="mut" style="margin-top:6px">N = nombre de jours ou de mois. Sans date, une tâche répétée reste « à planifier ».</div></div>';return h}
+function rl(r){return r.k==="days"?"tous les "+r.n+" jours":r.k==="months"?(r.n===1?"chaque mois":"tous les "+r.n+" mois"):r.k==="wd"?"chaque "+WL[r.wd]:r.k==="ml"?"en "+r.ml.map(function(m){return ["","janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][m]}).join(" et "):"une fois"}
+function vHist(){var h=head("Historique","Ce que j’ai accompli"),n=S.hist.length;h+='<div class="card"><b>'+n+' tâche(s) réalisée(s)</b>';if(!n)h+='<p class="mut">Rien pour l’instant. Les tâches cochées « Fait » apparaîtront ici.</p>';
+ S.hist.slice(0,60).forEach(function(x){h+='<div class="it"><span class="tx"><b>'+CE[x.c]+' '+esc(x.t)+'</b><div class="mut">Fait le '+fl(x.d)+'</div></span><button class="x" data-a="hx" data-i="'+x.id+'" aria-label="Retirer">×</button></div>'});return h+'</div>'+wall()}
+function vMore(){var h=head("Mes intentions","Des repères, pas des obligations");
+ h+='<div class="card">';S.ints.forEach(function(x){var k="i:"+x.id;if(ED===k){h+=editRow(x.t);return}h+='<div class="it" style="flex-wrap:wrap"><span class="tx"><b>'+esc(x.t)+'</b></span>'+acts(k)+'<input type="text" data-a="in" data-i="'+x.id+'" value="'+esc(x.n)+'" placeholder="Ma piste du moment (facultatif)" aria-label="Ma piste" style="flex-basis:100%"></div>'});
+ return h+'<div class="add"><input type="text" id="ni" placeholder="Ajouter une intention" aria-label="Intention"><button class="btn" data-a="ai">Ajouter</button></div></div>'}
+function render(){$("app").innerHTML={day:vDay,soon:vSoon,hist:vHist,more:vMore}[tab]();
+ $("nav").innerHTML=TABS.map(function(t){return '<button data-a="tab" data-i="'+t[0]+'"'+(tab===t[0]?' class="on" aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+function wkc(){var d=pd(TD),mo=addD(TD,-((d.getDay()+6)%7)),c=0;for(var i=0;i<7;i++)if(S.hab[addD(mo,i)])c++;return c}
+function mkIcs(){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Vie personnelle 2027//FR","CALSCALE:GREGORIAN"],n=0,W=["SU","MO","TU","WE","TH","FR","SA"];
+ S.tasks.forEach(function(x){if(!x.next)return;n++;var r=x.r,rr=r.k==="days"?"FREQ=DAILY;INTERVAL="+r.n:r.k==="months"?"FREQ=MONTHLY;INTERVAL="+r.n:r.k==="wd"?"FREQ=WEEKLY;BYDAY="+W[r.wd]:r.k==="ml"?"FREQ=YEARLY;BYMONTH="+r.ml.join(",")+";BYMONTHDAY=1":"",tt=x.t.replace(/[,;\\]/g," ");
+  L.push("BEGIN:VEVENT","UID:"+x.id+"@vie2027","DTSTAMP:"+TD.replace(/-/g,"")+"T000000Z","DTSTART;VALUE=DATE:"+x.next.replace(/-/g,""),"SUMMARY:"+tt);if(rr)L.push("RRULE:"+rr);L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+tt,"TRIGGER:PT9H","END:VALARM","END:VEVENT")});
+ if(!n){toast("Choisis d’abord une date pour tes tâches.");return}L.push("END:VCALENDAR");
+ var data=L.join("\r\n");
+ if(window.claude&&claude.use){claude.use("downloads").then(function(dl){if(dl)dl.save({filename:"rappels-vie-personnelle.ics",data:data})}).catch(function(){});return}
+ var u=URL.createObjectURL(new Blob([data],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download="rappels-vie-personnelle.ics";document.body.appendChild(a);a.click();a.remove();toast("Fichier prêt 📲")}
+function fnd(id){return S.tasks.filter(function(x){return x.id===id})[0]}
+function finish(x){S.hist.unshift({id:uid(),t:x.t,c:x.c,d:TD});if(x.r.k==="once")S.tasks=S.tasks.filter(function(y){return y!==x});else x.next=nxt(x.r,TD,false)}
+document.addEventListener("change",function(e){var t=e.target,a=t.dataset&&t.dataset.a,i=t.dataset&&t.dataset.i;
+ if(a==="ex"){S.hab[TD]=t.checked;if(t.checked&&wkc()===5)win("5 matins actifs cette semaine 🌿")}else if(a==="nd"){var x=fnd(i);if(x&&t.value)x.next=t.value}
+ else if(a==="ppd"){var y=fnd(i);if(y&&t.value){y.next=t.value;PP=null}}
+ else if(a==="in"){S.ints.forEach(function(z){if(z.id===i)z.n=t.value});save();return}else return;save();render()});
+document.addEventListener("click",function(e){var t=e.target.closest("button[data-a]");if(!t)return;var a=t.dataset.a,i=t.dataset.i,v,x;
+ if(a!=="de")DL=null;
+ if(a==="tab"){tab=i;ED=null;PP=null;window.scrollTo(0,0)}
+ else if(a==="th"){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark";return}
+ else if(a==="exd"){S.hab[t.dataset.d]=!S.hab[t.dataset.d]}
+ else if(a==="dn"){x=fnd(i);if(x){finish(x);toast("Bravo, c’est fait ✓")}PP=null}
+ else if(a==="ics"){mkIcs();return}
+ else if(a==="ppo"){PP=PP===i?null:i;render();return}
+ else if(a==="pp"){x=fnd(i);if(x)x.next=addD(TD,+t.dataset.n);PP=null}
+ else if(a==="hx"){S.hist=S.hist.filter(function(h){return h.id!==i})}
+ else if(a==="at"){v=$("nt").value.trim();if(!v)return;var k=$("nk").value,n=parseInt($("nn").value,10)||0,d=$("nde").value,o={id:uid(),t:v,c:$("nc").value,r:null,next:d||null};
+  if(k==="once"){o.r={k:"once"};o.next=d||TD}else if(k==="days"||k==="months"){if(n<1)return;o.r={k:k,n:n}}else{o.r={k:"wd",wd:+k.slice(2)};o.next=d||nWd(TD,o.r.wd,true)}S.tasks.push(o)}
+ else if(a==="ai"){v=$("ni").value.trim();if(!v)return;S.ints.push({id:uid(),t:v,n:""})}
+ else if(a==="ed"){ED=t.dataset.k}else if(a==="ec"){ED=null}
+ else if(a==="es"){v=$("ed").value.trim();var p=ED.split(":");if(v){(p[0]==="t"?S.tasks:S.ints).forEach(function(z){if(z.id===p[1])z.t=v})}ED=null}
+ else if(a==="de"){var kk=t.dataset.k;if(DL!==kk){DL=kk;render();return}DL=null;var q=kk.split(":");if(q[0]==="t")S.tasks=S.tasks.filter(function(z){return z.id!==q[1]});else S.ints=S.ints.filter(function(z){return z.id!==q[1]})}
+ else return;save();render()});
+render();
+</script>
+</body>
+</html>

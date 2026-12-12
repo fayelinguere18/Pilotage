@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foi et spiritualité 2027</title>
+<meta name="claude:search" content="Suivi spirituel personnel pour 2027 : cinq prières quotidiennes à cocher, mémorisation du Coran de Al-Mulk à An-Nas avec calendrier et historique, wird quotidien, apprentissage de la Wazifa et progression dans un livre Lakhdari de 63 pages. Bilans hebdomadaire et mensuel. Tons sombres, chauds et verts.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--card:#fffcf6;--ink:#2f2a22;--mute:#80766a;--line:#e5dccd;--acc:#4f8a68;--onacc:#fff;--soft:#ece5d6;--nav:rgba(255,252,246,.93)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--card:#201d17;--ink:#f3ecdf;--mute:#b0a595;--line:#363126;--acc:#8fc4a0;--onacc:#12200f;--soft:#2b271e;--nav:rgba(32,29,23,.93)}}
+:root[data-theme="dark"]{--bg:#15130f;--card:#201d17;--ink:#f3ecdf;--mute:#b0a595;--line:#363126;--acc:#8fc4a0;--onacc:#12200f;--soft:#2b271e;--nav:rgba(32,29,23,.93)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nunito Sans",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:18px 16px 110px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}h1{font-size:30px;line-height:1.05}h2{font-size:22px;margin:20px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sub{color:var(--mute);font-size:14px;margin:2px 0 12px;text-transform:capitalize}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 12px}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.mut{color:var(--mute);font-size:13px}.sp{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;min-height:46px}.it:last-child{border:0}
+.it input{position:absolute;opacity:0}.bx{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.it input:checked+.bx{background:var(--acc);border-color:var(--acc)}.it input:checked+.bx::after{content:"✓";color:var(--onacc);font-weight:700}
+.it input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:2px}.tx{flex:1}
+.x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;padding:4px 8px}
+.pill{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer;min-height:36px}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+input[type=text],input[type=number],input[type=date],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input{flex:1;min-width:120px}.add input[type=number]{flex:0 0 84px;min-width:84px}
+.btn{font:700 15px "Nunito Sans",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-block}.btn.l{background:var(--soft);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.big{font:600 44px/1 "Cormorant Garamond",Georgia,serif}.ctr{display:flex;align-items:center;gap:14px}
+.ctr button.r{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}.cal span{font-size:11px;color:var(--mute)}
+.cal button{font:inherit;font-size:14px;aspect-ratio:1;border:1px solid transparent;border-radius:11px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative;padding:0}
+.cal button.s{border-color:var(--acc);outline:2px solid var(--acc)}.cal button.t{font-weight:700;text-decoration:underline}.cal button i{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ink)}
+.q{text-align:center}.ar{font:500 26px/1.9 "Amiri","Scheherazade New",serif;direction:rtl;margin:6px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav div{display:flex;max-width:600px;margin:0 auto}.nav button{flex:1;background:none;border:0;color:var(--mute);font:600 11px "Nunito Sans",sans-serif;padding:9px 0 10px;cursor:pointer}.nav button span{display:block;font-size:20px}.nav button.on{color:var(--acc)}
+.th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer}
+.wk{display:grid;grid-template-columns:1fr repeat(7,34px);gap:4px;align-items:center;font-size:13px}.wk button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--onacc);cursor:pointer;padding:0}.wk button.on{background:var(--acc);border-color:var(--acc)}
+.back{color:var(--acc);font-size:14px;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:12px 18px;border-radius:99px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25);animation:tp 3.2s ease forwards;max-width:90vw;text-align:center}
+@keyframes tp{0%{opacity:0;transform:translate(-50%,12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.fx{position:fixed;font-size:22px;pointer-events:none;z-index:19;animation:fx 1.6s ease-out forwards}
+@keyframes fx{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),-150px) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.toast{animation-duration:3.2s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="nav" aria-label="Navigation"><div id="nav"></div></nav>
+<script src="sync.js"></script>
+<script>
+var KEY="foi-2027-v1",MAIN="index.html";
+var TABS=[["day","🌅","Jour"],["quran","📖","Coran"],["wird","🤲","Wird"],["adhkar","📿","Lakhdari"],["bilan","📊","Bilan"]];
+var PN=["Soubh","Dhuhr","Takussan (Asr)","Timis (Maghrib)","Icha"],DN=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],DL1=["L","M","M","J","V","S","D"],WS=["À apprendre","En cours","Maîtrisée"];
+var MN=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var SU="Al-Mulk:30|Al-Qalam:52|Al-Haqqah:52|Al-Ma’arij:44|Nuh:28|Al-Jinn:28|Al-Muzzammil:20|Al-Muddaththir:56|Al-Qiyamah:40|Al-Insan:31|Al-Mursalat:50|An-Naba’:40|An-Nazi’at:46|‘Abasa:42|At-Takwir:29|Al-Infitar:19|Al-Mutaffifin:36|Al-Inshiqaq:25|Al-Buruj:22|At-Tariq:17|Al-A’la:19|Al-Ghashiyah:26|Al-Fajr:30|Al-Balad:20|Ash-Shams:15|Al-Layl:21|Ad-Duha:11|Ash-Sharh:8|At-Tin:8|Al-‘Alaq:19|Al-Qadr:5|Al-Bayyinah:8|Az-Zalzalah:8|Al-‘Adiyat:11|Al-Qari’ah:11|At-Takathur:8|Al-‘Asr:3|Al-Humazah:9|Al-Fil:5|Quraysh:4|Al-Ma’un:7|Al-Kawthar:3|Al-Kafirun:6|An-Nasr:3|Al-Masad:5|Al-Ikhlas:4|Al-Falaq:5|An-Nas:6".split("|").map(function(x){var p=x.split(":");return[p[0],+p[1]]});
+var FR=["La Royauté","La Plume","La Vérité infaillible","Les Voies d’ascension","Noé","Les Djinns","L’Enveloppé","Le Revêtu d’un manteau","La Résurrection","L’Homme","Les Envoyées","La Nouvelle","Les Anges qui arrachent","Il s’est renfrogné","L’Obscurcissement","La Rupture","Les Fraudeurs","La Déchirure","Les Constellations","L’Astre nocturne","Le Très-Haut","L’Enveloppante","L’Aube","La Cité","Le Soleil","La Nuit","Le Jour montant","L’Ouverture","Le Figuier","L’Adhérence","La Destinée","La Preuve","La Secousse","Les Coursiers","Le Fracas","La Rivalité","Le Temps","Le Calomniateur","L’Éléphant","Quraych","L’Ustensile","L’Abondance","Les Mécréants","Le Secours","Les Fibres","Le Monothéisme pur","L’Aube naissante","Les Hommes"];
+function nm(s){return SU[s-67][0]+" ("+FR[s-67]+")"}
+var QT=[{a:"وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ",f:"Nous avons rendu le Coran facile à retenir : y a‑t‑il quelqu’un pour s’en souvenir ?",r:"Sourate Al-Qamar (54), verset 17"},
+{a:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",f:"Avec la difficulté vient une facilité.",r:"Sourate Ash-Sharh (94), verset 5"},
+{a:"أَوْ زِدْ عَلَيْهِ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",f:"…ou ajoute‑y, et récite le Coran lentement et distinctement.",r:"Sourate Al-Muzzammil (73), verset 4"}];
+function def(){var d=[];for(var s=67;s<=72;s++)d.push({s:s,d:""});
+ return{pr:{},wd:{},log:{},q:{cur:73,reach:0,done:d,rev:{}},wi:[{id:"w1",t:"Lazim après Soubh"},{id:"w2",t:"Lazim après Takussan"},{id:"w3",t:"Wazifa après Timis"}],waz:[],ad:{page:8,total:63,rows:[],sun:{}},qi:0}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}if(!S)S=def();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){try{var e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},3300);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var E=["✨","🌸","🎉","🌙","💛"];for(var i=0;i<12;i++){var f=document.createElement("span");f.className="fx";f.textContent=E[i%5];f.style.left=(25+Math.random()*50)+"vw";f.style.bottom="140px";f.style.setProperty("--dx",(Math.random()*120-60)+"px");f.style.animationDelay=(i*60)+"ms";document.body.appendChild(f);setTimeout(function(x){x.remove()},2300,f)}}catch(e){}}
+function win(m){try{S.wins=S.wins||[];S.wins.unshift({d:TD,m:m});S.wins=S.wins.slice(0,40)}catch(e){}save();toast(m)}
+function wall(){var w=S.wins||[];return '<h2>🏆 Mes réussites</h2><div class="card">'+(w.length?w.slice(0,10).map(function(x){return '<div class="it"><span class="tx">'+esc(x.m)+'<div class="mut">'+x.d.split("-").reverse().join("/")+'</div></span></div>'}).join(""):'<p class="mut">Tes belles étapes apparaîtront ici.</p>')+'</div>'}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML.replace(/"/g,"&quot;")}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pd(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+var QE=false,TD=iso(new Date()),D=TD,tab="day",CM=TD.slice(0,7),uid=function(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)};
+function bar(v){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,v))+'%"></i></div>'}
+function pct(a,b){return b?Math.round(100*a/b):0}
+function lg(d){return S.log[d]=S.log[d]||{n:0,rv:false}}
+function prc(d){var p=S.pr[d]||{},c=0;for(var i=0;i<5;i++)if(p[i])c++;return c}
+function chk(a,i,on,t,x){return '<label class="it"><input type="checkbox" data-a="'+a+'" data-i="'+i+'"'+(on?' checked':'')+'><span class="bx"></span><span class="tx">'+t+'</span>'+(x||"")+'</label>'}
+function memo(){var m=0;S.q.done.forEach(function(x){m+=SU[x.s-67][1]});if(S.q.cur<=114)m+=S.q.reach;return m}
+var TOT=SU.reduce(function(a,x){return a+x[1]},0);
+function head(t,s){return '<div class="top"><div><a class="back" href="'+MAIN+'" target="_blank" rel="noopener">← Tableau de bord</a><h1>'+t+'</h1><p class="sub">'+s+'</p></div><button class="th" data-a="th" aria-label="Thème">◐</button></div>'}
+function addV(k){var q=S.q,l=lg(D);if(q.cur>114)return;if(k<0){if(l.n<=0||q.reach<=0)return;q.reach--;l.n--;return}
+ q.reach++;l.n++;if(l.n===5)win("Objectif du jour atteint : 5 nouveaux versets 📖");if(q.reach>=SU[q.cur-67][1]){q.done.push({s:q.cur,d:D});win("Sourate terminée : "+nm(q.cur)+" 🌙");q.cur++;q.reach=0}}
+function cal(){var y=+CM.slice(0,4),m=+CM.slice(5)-1,f=new Date(y,m,1),off=(f.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),h='<div class="sp"><button class="x" data-a="cm" data-i="-1" aria-label="Mois précédent">‹</button><b>'+MN[m]+" "+y+'</b><button class="x" data-a="cm" data-i="1" aria-label="Mois suivant">›</button></div><div class="cal">';
+ DL1.forEach(function(x){h+='<span>'+x+'</span>'});for(var i=0;i<off;i++)h+='<span></span>';
+ for(var d=1;d<=nd;d++){var k=CM+"-"+String(d).padStart(2,"0"),c=prc(k),l=S.log[k];h+='<button data-a="day" data-i="'+k+'" class="'+(k===D?'s ':'')+(k===TD?'t':'')+'" style="'+(c?'background:color-mix(in srgb,var(--acc) '+(c*18+10)+'%,var(--bg))':'')+'" aria-label="'+d+' '+MN[m]+'">'+d+(l&&l.n>0?'<i></i>':'')+'</button>'}
+ return h+'</div><div class="mut" style="margin-top:8px">Fond vert : prières cochées · point : nouveaux versets</div>'}
+function vDay(){var dt=pd(D),h=head("Foi & spiritualité 🌙",DN[dt.getDay()]+" "+dt.getDate()+" "+MN[dt.getMonth()]+" "+dt.getFullYear());
+ if(D!==TD)h+='<p><button class="pill on" data-a="day" data-i="'+TD+'">↩ Revenir à aujourd’hui</button></p>';
+ h+='<div class="card">'+cal()+'</div>';var c=prc(D),p=S.pr[D]||{};
+ h+='<div class="card"><div class="sp"><b>🕌 Mes 5 prières</b><span class="mut">'+c+'/5 à l’heure</span></div>'+bar(c*20);
+ PN.forEach(function(n,i){h+=chk("pr",i,p[i],n)});h+='</div>';
+ var l=S.log[D]||{n:0,rv:false},q=S.q;
+ h+='<div class="card"><b>📖 Coran du jour</b><div class="mut">'+(q.cur<=114?'En cours : '+nm(q.cur)+' · verset '+q.reach+'/'+SU[q.cur-67][1]:'Parcours terminé')+'</div><div class="ctr" style="margin-top:8px"><button class="r" data-a="vn" data-i="-1" aria-label="Moins un verset">−</button><span class="big">'+l.n+'</span><button class="r" data-a="vn" data-i="1" aria-label="Plus un verset">+</button><span class="mut">nouveaux versets<br>objectif min. 5</span></div>'+bar(l.n*20)+chk("rv",0,l.rv,"Révision faite")+'</div>';
+ h+='<div class="card"><b>🤲 Wird quotidien</b>';var w=S.wd[D]||{};S.wi.forEach(function(x){h+=chk("wd",x.id,w[x.id],esc(x.t))});h+='</div>';
+ if(dt.getDay()===0)h+='<div class="card"><b>📿 Dimanche</b>'+chk("su",0,S.ad.sun[D],"Séance Lakhdari avec l’ustaz faite")+'</div>';return h}
+function vQuran(){var q=S.q,m=memo(),h=head("Mémorisation du Coran","De Al-Mulk à An-Nas");
+ h+='<div class="card"><div class="ctr"><span class="big">'+pct(m,TOT)+'%</span><div><b>'+m+' versets sur '+TOT+'</b><div class="mut">'+q.done.length+' sourates terminées sur 48</div></div></div>'+bar(pct(m,TOT))+'</div>';
+ if(q.cur<=114){var s=SU[q.cur-67];h+='<div class="card"><div class="sp"><b>Sourate en cours : '+nm(q.cur)+'</b><span class="mut">n°'+q.cur+'</span></div><div class="mut">Verset atteint : '+q.reach+' / '+s[1]+'</div>'+bar(pct(q.reach,s[1]));}else h+='<div class="card"><b>Tout le parcours est terminé 🤍</b>';
+ h+=(!QE?'<div style="margin-top:10px"><button class="btn l" data-a="qe">✏️ Modifier ma position</button></div>':'')+(QE?'<div class="add"><select id="qs" aria-label="Sourate en cours">'+SU.map(function(x,i){return '<option value="'+(67+i)+'"'+(67+i===q.cur?' selected':'')+'>'+(67+i)+' · '+x[0]+' ('+FR[i]+')</option>'}).join("")+'</select><input type="number" id="qr" min="0" value="'+q.reach+'" aria-label="Verset atteint"><button class="btn" data-a="qs">Enregistrer</button><button class="btn l" data-a="qe">Annuler</button></div>':'')+'</div>';
+ var z=QT[S.qi%QT.length];h+='<div class="card q"><div class="ar" lang="ar">'+z.a+'</div><div>'+esc(z.f)+'</div><div class="mut">'+z.r+'</div><div class="sp" style="margin-top:6px"><button class="x" data-a="qn" data-i="-1" aria-label="Précédent">‹</button><span class="mut">traduction de sens</span><button class="x" data-a="qn" data-i="1" aria-label="Suivant">›</button></div></div>';
+ h+='<h2>Sourates terminées</h2><div class="card">'+(q.done.length?'':'<p class="mut">Aucune pour l’instant.</p>');
+ q.done.forEach(function(x,i){var r=q.rev[x.s];h+='<div class="it" style="flex-wrap:wrap"><span class="tx"><b>'+nm(x.s)+'</b><div class="mut">'+SU[x.s-67][1]+' versets'+(x.d?' · terminée le '+x.d.split("-").reverse().join("/"):'')+' · dernière révision : '+(r||"—")+'</div></span><button class="pill" data-a="rs" data-i="'+x.s+'">Révisée ✓</button></div>'});
+ h+='</div><h2>Toutes les sourates</h2><div class="card">';SU.forEach(function(x,i){var s=67+i,dn=q.done.some(function(y){return y.s===s}),cu=s===q.cur;h+='<div class="it"><span class="tx"><b>'+nm(s)+'</b><div class="mut">n°'+s+' · '+x[1]+' versets'+(cu?' · '+q.reach+' mémorisés':'')+'</div></span><span class="pill'+(dn||cu?' on':'')+'">'+(dn?'Terminée ✓':cu?'En cours':'À venir')+'</span></div>'});
+ return h+'</div><p class="mut">Attention : « Enregistrer » retire de l’historique les sourates situées après celle que tu choisis.</p><p class="mut">La date de fin s’ajoute toute seule quand tu termines une sourate ; rien n’est affiché pour celles déjà mémorisées.</p>'}
+function vWird(){var dt=pd(D),mo=new Date(dt);mo.setDate(dt.getDate()-((dt.getDay()+6)%7));var days=[];for(var i=0;i<7;i++){var x=new Date(mo);x.setDate(mo.getDate()+i);days.push(iso(x))}
+ var h=head("Wird quotidien","Semaine du "+mo.getDate()+" "+MN[mo.getMonth()])+'<div class="card"><div class="wk"><span></span>'+DL1.map(function(x){return '<span class="mut" style="text-align:center">'+x+'</span>'}).join("");
+ S.wi.forEach(function(x){h+='<span>'+esc(x.t)+'<button class="x" style="font-size:15px" data-a="wix" data-i="'+x.id+'" aria-label="Supprimer">×</button></span>'+days.map(function(d){var on=(S.wd[d]||{})[x.id];return '<button class="'+(on?'on':'')+'" data-a="wdd" data-i="'+x.id+'" data-d="'+d+'" aria-label="'+esc(x.t)+' '+d+'">'+(on?'✓':'')+'</button>'}).join("")});
+ h+='</div><div class="add"><input type="text" id="wi" placeholder="Ajouter un élément du wird" aria-label="Nouvel élément"><button class="btn" data-a="wia">Ajouter</button></div></div>';
+ var ma=S.waz.filter(function(x){return x.s===2}).length;
+ h+='<h2>Apprendre la Wazifa</h2><div class="card"><div class="sp"><b>Prières à maîtriser</b><span class="mut">'+ma+'/'+S.waz.length+'</span></div>'+bar(pct(ma,S.waz.length));
+ if(!S.waz.length)h+='<p class="mut">Ajoute les prières de la Wazifa à apprendre. Touche le statut pour le faire avancer.</p>';
+ S.waz.forEach(function(x){h+='<div class="it"><span class="tx">'+esc(x.t)+'</span><button class="pill'+(x.s===2?' on':'')+'" data-a="wc" data-i="'+x.id+'">'+WS[x.s]+'</button><button class="x" data-a="wx" data-i="'+x.id+'" aria-label="Supprimer">×</button></div>'});
+ return h+'<div class="add"><input type="text" id="wz" placeholder="Nom de la prière à apprendre" aria-label="Prière de la Wazifa"><button class="btn" data-a="wa">Ajouter</button></div></div>'}
+function vAdhkar(){var a=S.ad,h=head("Livre Lakhdari","63 pages · étudié chaque dimanche"),sn=0,d=new Date(Math.max(new Date(TD+"T12:00:00"),new Date("2027-01-01T12:00:00")));
+ for(;d<=new Date("2027-12-31T12:00:00");d.setDate(d.getDate()+1))if(d.getDay()===0)sn++;
+ var rest=Math.max(0,a.total-a.page);
+ h+='<div class="card"><div class="ctr"><span class="big">'+a.page+'</span><div><b>page sur '+a.total+'</b><div class="mut">'+rest+' pages restantes · '+pct(a.page,a.total)+'%</div></div></div>'+bar(pct(a.page,a.total))+'<div class="mut">'+(rest&&sn?'Pour finir en 2027 : environ '+Math.ceil(rest/sn)+' page(s) par dimanche ('+sn+' dimanches restants).':rest?'':'Livre terminé 🤍')+'</div><div class="add"><input type="number" id="ap" min="0" max="'+a.total+'" value="'+a.page+'" aria-label="Page actuelle"><button class="btn l" data-a="ap">Mettre à jour la page</button></div></div>';
+ var m=a.rows.filter(function(x){return x.st===1}).length;
+ h+='<div class="card"><div class="sp"><b>Suivi par page</b><span class="mut">'+m+' maîtrisées · '+(a.rows.length-m)+' à réviser</span></div>';
+ if(!a.rows.length)h+='<p class="mut">Aucune page suivie. Ajoute une page avec son thème.</p>';
+ a.rows.slice().sort(function(x,y){return x.p-y.p}).forEach(function(x){h+='<div class="it"><span class="tx"><b>Page '+x.p+'</b> · '+esc(x.t||"Thème non précisé")+'</span><button class="pill'+(x.st?' on':'')+'" data-a="ars" data-i="'+x.id+'">'+(x.st?'Maîtrisé':'À réviser')+'</button><button class="x" data-a="arx" data-i="'+x.id+'" aria-label="Supprimer">×</button></div>'});
+ return h+'<div class="add"><input type="number" id="rp" min="1" placeholder="Page" aria-label="Numéro de page"><input type="text" id="rt" placeholder="Thème étudié" aria-label="Thème"></div><div class="add"><button class="btn" data-a="ar" data-i="1">Ajouter · maîtrisé</button><button class="btn l" data-a="ar" data-i="0">Ajouter · à réviser</button></div></div>'}
+function stat(ds){var o={d:ds.length,pr:0,wd:0,n:0,rv:0,su:0,sd:0};ds.forEach(function(k){o.pr+=prc(k);var w=S.wd[k]||{};S.wi.forEach(function(x){if(w[x.id])o.wd++});var l=S.log[k];if(l){o.n+=l.n||0;if(l.rv)o.rv++}if(pd(k).getDay()===0){o.su++;if(S.ad.sun[k])o.sd++}});return o}
+function block(t,ds){var o=stat(ds),h='<div class="card"><b>'+t+'</b><div class="mut">'+o.d+' jour(s) comptés</div>';
+ if(!o.d)return h+'<p class="mut">Rien à compter pour l’instant.</p></div>';
+ [["🕌 Prières",o.pr,5*o.d],["🤲 Wird",o.wd,S.wi.length*o.d],["📖 Nouveaux versets (min. 5/jour)",o.n,5*o.d],["🔁 Jours de révision",o.rv,o.d],["📿 Séances du dimanche",o.sd,o.su]].forEach(function(r){h+='<div class="sp" style="margin-top:8px"><span>'+r[0]+'</span><b>'+r[1]+' / '+r[2]+'</b></div>'+bar(pct(r[1],r[2]))});return h+'</div>'}
+function vBilan(){var dt=pd(D),mo=new Date(dt);mo.setDate(dt.getDate()-((dt.getDay()+6)%7));var wk=[],mt=[],i,x;
+ for(i=0;i<7;i++){x=new Date(mo);x.setDate(mo.getDate()+i);if(iso(x)<=TD)wk.push(iso(x))}
+ for(i=1;i<=31;i++){x=new Date(dt.getFullYear(),dt.getMonth(),i);if(x.getMonth()!==dt.getMonth())break;if(iso(x)<=TD)mt.push(iso(x))}
+ return head("Mes bilans","Calculés à partir de ce que tu coches")+block("Bilan de la semaine",wk)+block("Bilan de "+MN[dt.getMonth()]+" "+dt.getFullYear(),mt)+wall()}
+function render(){$("app").innerHTML={day:vDay,quran:vQuran,wird:vWird,adhkar:vAdhkar,bilan:vBilan}[tab]();
+ $("nav").innerHTML=TABS.map(function(t){return '<button data-a="tab" data-i="'+t[0]+'"'+(tab===t[0]?' class="on" aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+function tg(o,k){o[k]=!o[k]}
+document.addEventListener("change",function(e){var t=e.target,a=t.dataset&&t.dataset.a,i=t.dataset&&t.dataset.i;
+ if(a==="pr"){S.pr[D]=S.pr[D]||{};tg(S.pr[D],i);if(prc(D)===5)win("Tes 5 prières du jour sont accomplies 🕌")}else if(a==="wd"){S.wd[D]=S.wd[D]||{};tg(S.wd[D],i)}
+ else if(a==="rv"){lg(D).rv=t.checked}else if(a==="su"){tg(S.ad.sun,D)}
+ else if(a==="dt"){S.q.done[+i].d=t.value}else return;save();render()});
+document.addEventListener("click",function(e){var t=e.target.closest("button[data-a]");if(!t)return;var a=t.dataset.a,i=t.dataset.i,q=S.q,v;
+ if(a==="tab"){tab=i;window.scrollTo(0,0)}
+ else if(a==="th"){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"}
+ else if(a==="day"){D=i;CM=i.slice(0,7)}
+ else if(a==="cm"){var y=+CM.slice(0,4),m=+CM.slice(5)-1+ +i,n=new Date(y,m,1);CM=iso(n).slice(0,7)}
+ else if(a==="vn"){addV(+i)}
+ else if(a==="qn"){S.qi=(S.qi+QT.length+ +i)%QT.length}
+ else if(a==="qe"){QE=!QE}
+ else if(a==="qs"){QE=false;v=Math.max(0,parseInt($("qr").value,10)||0);var c=+$("qs").value;q.cur=c;q.reach=Math.min(v,SU[c-67][1]);var nd=[];for(var s=67;s<c;s++){var ex=q.done.filter(function(x){return x.s===s})[0];nd.push(ex||{s:s,d:""})}if(q.reach>=SU[c-67][1]){nd.push({s:c,d:D});win("Sourate terminée : "+nm(c)+" 🌙");q.cur=c+1;q.reach=0}q.done=nd}
+ else if(a==="rs"){q.rev[i]=D}
+ else if(a==="wdd"){var d=t.dataset.d;S.wd[d]=S.wd[d]||{};tg(S.wd[d],i)}
+ else if(a==="wia"){v=$("wi").value.trim();if(!v)return;S.wi.push({id:uid(),t:v})}
+ else if(a==="wix"){S.wi=S.wi.filter(function(x){return x.id!==i})}
+ else if(a==="wa"){v=$("wz").value.trim();if(!v)return;S.waz.push({id:uid(),t:v,s:0})}
+ else if(a==="wc"){S.waz.forEach(function(x){if(x.id===i)x.s=(x.s+1)%3})}
+ else if(a==="wx"){S.waz=S.waz.filter(function(x){return x.id!==i})}
+ else if(a==="ap"){S.ad.page=Math.max(0,Math.min(S.ad.total,parseInt($("ap").value,10)||0));if(S.ad.page>=S.ad.total)win("Livre Lakhdari terminé 📿")}
+ else if(a==="ar"){var p=parseInt($("rp").value,10);if(!p||p<1||p>S.ad.total)return;S.ad.rows.push({id:uid(),p:p,t:$("rt").value.trim(),st:+i})}
+ else if(a==="ars"){S.ad.rows.forEach(function(x){if(x.id===i)x.st=x.st?0:1})}
+ else if(a==="arx"){S.ad.rows=S.ad.rows.filter(function(x){return x.id!==i})}
+ else return;save();render()});
+render();
+</script>
+</body>
+</html>

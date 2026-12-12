@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon espace de pilotage</title>
+<meta name="claude:search" content="Tableau de bord personnel pour piloter sa vie : catégories de vie, objectifs annuels et mensuels, missions de la semaine, exercice du jour et progression. Contient un suivi de boutique de soutiens-gorge (ventes, chiffre d’affaires, épargne), avec des espaces à compléter pour la foi, l’éducation et l’organisation quotidienne. Sombre et chaleureux.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7efe8;--card:#fffaf5;--ink:#3b2620;--mute:#8a6f64;--line:#ead9cc;--acc:#b5654a;--onacc:#fff;--soft:#f1e2d6;--nav:rgba(255,250,245,.92)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1210;--card:#251a17;--ink:#f5e8df;--mute:#b79e92;--line:#3a2a25;--acc:#e3a27c;--onacc:#241410;--soft:#31231f;--nav:rgba(37,26,23,.92)}}
+:root[data-theme="dark"]{--bg:#1a1210;--card:#251a17;--ink:#f5e8df;--mute:#b79e92;--line:#3a2a25;--acc:#e3a27c;--onacc:#241410;--soft:#31231f;--nav:rgba(37,26,23,.92)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nunito Sans",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:18px 16px 110px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:32px;line-height:1.05}h2{font-size:23px;margin:22px 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 0;text-transform:capitalize}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.ring{position:relative;width:64px;height:64px;flex:none}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.mut{color:var(--mute);font-size:13px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}.it:last-child{border:0}
+.it input{position:absolute;opacity:0}.bx{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.it input:checked+.bx{background:var(--acc);border-color:var(--acc)}.it input:checked+.bx::after{content:"✓";color:var(--onacc);font-size:14px;font-weight:700}
+.it input:checked~.tx{color:var(--mute);text-decoration:line-through}.it input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:2px}
+.tx{flex:1}.dot{width:9px;height:9px;border-radius:50%;flex:none}.ed{padding:10px 0;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;padding:4px 8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer;min-height:36px}
+.pill.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+input[type=text],input[type=url],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.add select{grid-column:1/3}
+.btn{font:700 15px "Nunito Sans",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:11px 16px;cursor:pointer}
+.btn.l{background:var(--soft);color:var(--ink);text-decoration:none;display:inline-block;margin:0 6px 6px 0;font-size:14px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.big{font:600 46px/1 "Cormorant Garamond",Georgia,serif}
+.ctr{display:flex;align-items:center;gap:14px}.ctr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-top-width:4px}
+.cat b{display:block;font-size:15px;margin:6px 0 2px}.cat.empty{border-style:dashed;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 12px}
+.wd{text-align:center;font-size:12px;color:var(--mute);padding:8px 0;border-radius:12px;background:var(--card);border:1px solid var(--line)}.wd b{display:block;font-size:16px;color:var(--ink)}.wd.t{background:var(--acc);border-color:var(--acc)}.wd.t,.wd.t b{color:var(--onacc)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav div{display:flex;width:100%;max-width:600px}.nav button{flex:1;background:none;border:0;color:var(--mute);font:600 11px "Nunito Sans",sans-serif;padding:9px 0 10px;cursor:pointer}.nav button span{display:block;font-size:20px}.nav button.on{color:var(--acc)}
+.sp{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:17px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:12px 18px;border-radius:99px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25);animation:tp 3.2s ease forwards;max-width:90vw;text-align:center}
+@keyframes tp{0%{opacity:0;transform:translate(-50%,12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.fx{position:fixed;font-size:22px;pointer-events:none;z-index:19;animation:fx 1.6s ease-out forwards}
+@keyframes fx{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),-150px) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.toast{animation-duration:3.2s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="nav" aria-label="Navigation"><div id="nav"></div></nav>
+<script src="sync.js"></script>
+<script>
+var KEY="pilotage-vie-v1",PRE="https://claude.ai/artifact/TH3dcE1ok8KVNX4Pg2xSZx";
+var TABS=[["day","🌅","Aujourd’hui"],["week","📅","Semaine"],["month","🗓️","Mois"],["year","🎯","Année"],["cats","🧭","Domaines"]];
+var DN=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],MN=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var COL=["#e58aa0","#8fc4a0","#e3be6a","#d99a6c","#a99ae0"];
+function def(){return{
+ cats:[{id:"raf",n:"Rafahi Boutique",e:"🛍️"},{id:"foi",n:"Foi et spiritualité",e:"🌙"},{id:"edu",n:"Éducation et développement intellectuel",e:"📚"},{id:"org",n:"Organisation personnelle et vie quotidienne",e:"🗓️"}],
+ goals:[
+  {id:"g1",cat:"raf",lvl:"year",t:"Développer les ventes de soutiens-gorge"},
+  {id:"g2",cat:"raf",lvl:"year",t:"Développer une communauté solide sur TikTok et WhatsApp"},
+  {id:"g3",cat:"raf",lvl:"year",t:"Reprendre les lives"},
+  {id:"g4",cat:"raf",lvl:"year",t:"Préparer le lancement du soutien Kumba"},
+  {id:"g5",cat:"raf",lvl:"year",t:"Développer progressivement la clientèle et les ventes"},
+  {id:"g6",cat:"raf",lvl:"year",t:"Acheter un téléphone et un ring light (150 000 FCFA)"},
+  {id:"g7",cat:"raf",lvl:"month",kind:"sales",t:"Vendre au moins 50 soutiens-gorge"},
+  {id:"g8",cat:"raf",lvl:"month",kind:"profit",t:"Bénéfice brut d’au moins 100 000 FCFA"}],
+ miss:[{id:"m1",cat:"raf",t:"Publication publicitaire",days:[2,4,6]}],
+ wk:{},sales:{},days:{},link:"",sel:"raf"}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}if(!S)S=def();S.vid=S.vid||{ep:{},ex:[],sk:[]};
+var tab="day",now=new Date(),ED=null,DL=null,EDD=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){try{var e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},3300);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var E=["✨","🌸","🎉","🌙","💛"];for(var i=0;i<12;i++){var f=document.createElement("span");f.className="fx";f.textContent=E[i%5];f.style.left=(25+Math.random()*50)+"vw";f.style.bottom="140px";f.style.setProperty("--dx",(Math.random()*120-60)+"px");f.style.animationDelay=(i*60)+"ms";document.body.appendChild(f);setTimeout(function(x){x.remove()},2300,f)}}catch(e){}}
+function win(m){try{S.wins=S.wins||[];S.wins.unshift({d:TD,m:m});S.wins=S.wins.slice(0,40)}catch(e){}save();toast(m)}
+function wall(){var w=S.wins||[];return '<h2>🏆 Mes réussites</h2><div class="card">'+(w.length?w.slice(0,10).map(function(x){return '<div class="it"><span class="tx">'+esc(x.m)+'<div class="mut">'+x.d.split("-").reverse().join("/")+'</div></span></div>'}).join(""):'<p class="mut">Tes belles étapes apparaîtront ici.</p>')+'</div>'}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var TD=iso(now),MK=TD.slice(0,7),dow=now.getDay();
+var mon=new Date(now);mon.setDate(now.getDate()-((dow+6)%7));var WK=iso(mon);
+function cat(id){return S.cats.filter(function(c){return c.id===id})[0]||S.cats[0]}
+function col(id){return COL[Math.max(0,S.cats.indexOf(cat(id)))%5]}
+function n(){return S.sales[MK]||0}
+function isDone(g){return g.kind==="sales"?n()>=50:g.kind==="profit"?n()*2000>=100000:!!g.done}
+function inScope(g){return g.lvl==="year"||(g.lvl==="month"&&(g.m||MK)===MK)}
+function wkd(id){S.wk[WK]=S.wk[WK]||{};return S.wk[WK][id]=S.wk[WK][id]||{}}
+function prog(cid){var d=0,t=0;S.goals.forEach(function(g){if(g.cat===cid&&inScope(g)){t++;if(isDone(g))d++}});
+ S.miss.forEach(function(m){if(m.cat===cid){var k=m.days||[0];t+=k.length;k.forEach(function(x){if(wkd(m.id)[x])d++})}});return{d:d,t:t}}
+function all(){var d=0,t=0;S.cats.forEach(function(c){var p=prog(c.id);d+=p.d;t+=p.t});return{d:d,t:t}}
+function pc(p){return p.t?Math.round(100*p.d/p.t):0}
+function ring(p,c){var r=26,L=2*Math.PI*r;return '<div class="ring"><svg width="64" height="64"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+(c||"var(--acc)")+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(L*pc(p)/100)+' '+L+'"/></svg><b>'+pc(p)+'%</b></div>'}
+function bar(v,c){return '<div class="bar"><i style="width:'+Math.min(100,v)+'%;'+(c?'background:'+c:'')+'"></i></div>'}
+function fcfa(x){return Math.round(x).toLocaleString("fr-FR").replace(/\u202f/g," ")+" FCFA"}
+function acts(k,nd){return '<button class="x" data-a="ed" data-k="'+k+'" aria-label="Modifier">✎</button>'+(nd?'':'<button class="x" data-a="de" data-k="'+k+'" aria-label="Supprimer">'+(DL===k?'<span style="font-size:12px;color:var(--acc)">'+(k.charAt(0)==="c"?'Tout supprimer ?':'Supprimer ?')+'</span>':'×')+'</button>')}
+function editRow(t,dy){var h='<div class="ed"><input type="text" id="ed" value="'+esc(t).replace(/"/g,"&quot;")+'" aria-label="Modifier">';if(dy)h+='<div class="pills" style="margin:8px 0">'+[1,2,3,4,5,6,0].map(function(x){return '<button class="pill'+(EDD.indexOf(x)>-1?' on':'')+'" data-a="edd" data-d="'+x+'">'+DN[x]+'</button>'}).join("")+'</div>';return h+'<div style="margin-top:8px"><button class="btn" data-a="es">Enregistrer</button> <button class="btn l" data-a="ec">Annuler</button></div></div>'}
+function grow(g){if(ED==="g:"+g.id)return editRow(g.t);var a=!!g.kind;return '<label class="it"><input type="checkbox" data-a="tg" data-i="'+g.id+'"'+(isDone(g)?' checked':'')+(a?' disabled':'')+'><span class="bx"></span><span class="tx">'+esc(g.t)+(a?' <span class="mut">· auto</span>':'')+'</span><i class="dot" style="background:'+col(g.cat)+'"></i>'+acts("g:"+g.id)+'</label>'}
+function addf(lvl,ph,fix){var o=S.cats.map(function(c){return '<option value="'+c.id+'"'+(c.id===(fix||S.sel)?' selected':'')+'>'+c.e+' '+esc(c.n)+'</option>'}).join("");
+ return '<div class="add"><input type="text" id="in-'+lvl+'" placeholder="'+ph+'" aria-label="'+ph+'"><button class="btn" data-a="add" data-l="'+lvl+'">Ajouter</button>'+(fix?'':'<select id="se-'+lvl+'" aria-label="Catégorie">'+o+'</select>')+'</div>'}
+function head(t,s){return '<div class="top"><div><h1>'+t+'</h1><p class="sub">'+s+'</p></div><button class="th" data-a="th" aria-label="Changer le thème">◐</button></div>'}
+function goalsBy(lvl){var h="";S.cats.forEach(function(c){var l=S.goals.filter(function(g){return g.cat===c.id&&g.lvl===lvl&&inScope(g)});
+ h+='<div class="card"><div class="sp"><b>'+c.e+' '+esc(c.n)+'</b><span class="mut">'+l.filter(isDone).length+'/'+l.length+'</span></div>'+(l.length?l.map(grow).join(""):'<p class="mut">Espace libre. Ajoute ton premier objectif quand tu veux.</p>')+'</div>'});return h}
+
+function hello(tasks,dd){var P=["Une petite chose à la fois suffit.","La régularité vaut mieux que l’effort parfait.","Aujourd’hui, fais simple et fais bien.","Chaque petit pas compte.","Tu construis quelque chose de beau, jour après jour.","Respire, choisis une chose, puis la suivante.","La constance te ressemble."],m=tasks.filter(function(x){return !x.done})[0],u=dd.t.filter(function(x){return !x.d})[0],s=m?m.m.t:u?u.t:(!dd.fd&&dd.focus)?dd.focus:"";
+ return '<div class="card"><b>☀️ Mot du jour</b><div style="margin:6px 0">'+P[Math.floor(Date.now()/864e5)%P.length]+'</div><div class="mut">'+(s?'Petite chose du jour : '+esc(s):'Rien d’obligatoire aujourd’hui 🌿')+'</div></div>'}
+function vDay(){var a=all(),dd=S.days[TD]=S.days[TD]||{focus:"",fd:false,t:[]},tasks=[];
+ S.miss.forEach(function(m){if(m.days&&m.days.indexOf(dow)>-1)tasks.push({m:m,done:!!wkd(m.id)[dow]})});
+ var dn=tasks.filter(function(x){return x.done}).length+dd.t.filter(function(x){return x.d}).length+(dd.fd?1:0),tt=tasks.length+dd.t.length+1,tp={d:dn,t:tt};
+ var h=head("Bonjour 🌿",DN[dow]+" "+now.getDate()+" "+MN[now.getMonth()]);h+=hello(tasks,dd);
+ h+='<div class="card ctr">'+ring(tp)+'<div><b>Ma journée</b><div class="mut">'+dn+' sur '+tt+' faits</div></div><div style="margin-left:auto;text-align:right"><b>'+pc(a)+'%</b><div class="mut">semaine + objectifs</div></div></div>';
+ h+='<h2>Exercice du jour</h2><div class="card"><input type="text" id="focus" placeholder="Mon exercice du jour…" value="'+esc(dd.focus)+'" aria-label="Exercice du jour"><label class="it"><input type="checkbox" data-a="fd"'+(dd.fd?' checked':'')+'><span class="bx"></span><span class="tx">Exercice fait</span></label></div>';
+ h+='<h2>À faire aujourd’hui</h2><div class="card">';
+ tasks.forEach(function(x){h+='<label class="it"><input type="checkbox" data-a="tm" data-i="'+x.m.id+'" data-d="'+dow+'"'+(x.done?' checked':'')+'><span class="bx"></span><span class="tx">'+esc(x.m.t)+'</span><i class="dot" style="background:'+col(x.m.cat)+'"></i></label>'});
+ dd.t.forEach(function(x,i){if(ED==="t:"+i){h+=editRow(x.t);return}h+='<label class="it"><input type="checkbox" data-a="td" data-i="'+i+'"'+(x.d?' checked':'')+'><span class="bx"></span><span class="tx">'+esc(x.t)+'</span><i class="dot" style="background:'+col(x.cat)+'"></i>'+acts("t:"+i)+'</label>'});
+ if(!tasks.length&&!dd.t.length)h+='<p class="mut">Rien de prévu. Ajoute une tâche ci-dessous.</p>';
+ h+=addf("day","Nouvelle tâche du jour")+'</div>';
+ h+='<h2>Accès rapide Rafahi</h2><div class="card"><a class="btn l" href="'+PRE+'" target="_blank" rel="noopener">📋 Précommandes mastectomie</a>'+linkBtn()+'</div>';return h}
+function linkBtn(){return S.link?'<a class="btn l" href="'+esc(S.link)+'" target="_blank" rel="noopener">🛍️ Mon application Rafahi</a><button class="x" data-a="ul">modifier</button>':'<div class="add"><input type="url" id="lk" placeholder="Colle ici le lien de ton application Rafahi" aria-label="Lien application Rafahi"><button class="btn" data-a="sl">Lier</button></div>'}
+function vWeek(){var h=head("Ma semaine",MN[mon.getMonth()]+" · semaine du "+mon.getDate()),p=all();
+ h+='<div class="week">';for(var i=1;i<=7;i++){var k=i%7,d=new Date(mon);d.setDate(mon.getDate()+i-1);h+='<div class="wd'+(k===dow?' t':'')+'">'+DN[k]+'<b>'+d.getDate()+'</b></div>'}h+='</div>';
+ h+='<div class="card ctr">'+ring(p)+'<div><b>Progression</b><div class="mut">'+p.d+' accomplies · '+(p.t-p.d)+' à venir</div></div></div><h2>Missions de la semaine</h2>';
+ S.cats.forEach(function(c){var l=S.miss.filter(function(m){return m.cat===c.id});if(!l.length)return;h+='<div class="card"><b>'+c.e+' '+esc(c.n)+'</b>';
+  l.forEach(function(m){if(ED==="m:"+m.id){h+=editRow(m.t,1);return}if(m.days){h+='<div style="padding:10px 0"><div class="sp"><span>'+esc(m.t)+'</span><span>'+acts("m:"+m.id)+'</span></div><div class="pills" style="margin-top:6px">'+m.days.map(function(x){return '<button class="pill'+(wkd(m.id)[x]?' on':'')+'" data-a="tm" data-i="'+m.id+'" data-d="'+x+'">'+DN[x]+(wkd(m.id)[x]?' ✓':'')+'</button>'}).join("")+'</div></div>'}
+   else h+='<label class="it"><input type="checkbox" data-a="tm" data-i="'+m.id+'" data-d="0"'+(wkd(m.id)[0]?' checked':'')+'><span class="bx"></span><span class="tx">'+esc(m.t)+'</span>'+acts("m:"+m.id)+'</label>'});h+='</div>'});
+ h+='<div class="card"><b>Nouvelle mission</b>'+addf("miss","Ex. : mission de la semaine")+'</div>';return h}
+function vMonth(){var s=n(),h=head(MN[now.getMonth()]+" "+now.getFullYear(),"Mes objectifs du mois");
+ h+='<div class="card"><div class="sp"><b>🛍️ Soutiens vendus</b><span class="mut">objectif 50</span></div><div class="ctr" style="margin-top:8px"><button data-a="sm" aria-label="Moins un">−</button><span class="big">'+s+'</span><button data-a="sp" aria-label="Plus un">+</button></div>'+bar(s*2,col("raf"))
+ +'<div class="mut">'+Math.max(0,50-s)+' restants</div></div>'
+ +'<div class="grid"><div class="card"><div class="mut">Chiffre d’affaires</div><b>'+fcfa(s*7500)+'</b>'+bar(s*7500/3750,col("raf"))+'<div class="mut">sur 375 000</div></div>'
+ +'<div class="card"><div class="mut">Bénéfice brut estimé</div><b>'+(s?fcfa(s*2000)+' – '+(s*2500).toLocaleString("fr-FR").replace(/\u202f/g," "):'0 FCFA')+'</b>'+bar(s*2000/1000,col("raf"))+'<div class="mut">cible min. 100 000</div></div></div>';
+ h+='<div class="card"><b>💰 Épargne : 250 000 FCFA</b><div class="bar" style="display:flex"><i style="width:60%;background:'+col("raf")+'"></i><i style="width:40%;background:'+COL[1]+'"></i></div><div class="mut">🛍️ 150 000 pour le téléphone et le ring light · 🛡️ 100 000 de réserve de sécurité</div></div>';
+ h+='<h2>Objectifs du mois</h2>'+goalsBy("month")+'<div class="card"><b>Nouvel objectif du mois</b>'+addf("month","Ex. : mon objectif du mois")+'</div>';return h}
+function vYear(){var l=S.goals.filter(function(g){return g.lvl==="year"}),d=l.filter(isDone).length;
+ return head("Objectifs "+now.getFullYear(),"Ce que je construis cette année")+'<div class="grid"><div class="card"><div class="big">'+d+'</div><div class="mut">atteints</div></div><div class="card"><div class="big">'+(l.length-d)+'</div><div class="mut">à accomplir</div></div></div>'+goalsBy("year")+'<div class="card"><b>Nouvel objectif annuel</b>'+addf("year","Ex. : mon objectif de l’année")+'</div>'+wall()}
+function vidCard(){var v=S.vid,d=0,h,i;for(i=1;i<=17;i++)if(v.ep[i])d++;
+ h='<div class="card"><div class="sp"><b>🎬 Création de contenu</b><span class="mut">Formation montage vidéo</span></div><div class="mut">Apprendre à monter mes vidéos pour la publicité de Rafahi Boutique.</div><div class="sp" style="margin-top:10px"><b>'+d+' / 17 épisodes</b><span class="mut">'+Math.round(d*100/17)+'%</span></div>'+bar(d*100/17,col("raf"))+'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px">';
+ for(i=1;i<=17;i++)h+='<label class="it" style="border:0;padding:8px 2px"><input type="checkbox" data-a="ve" data-i="'+i+'"'+(v.ep[i]?' checked':'')+'><span class="bx"></span><span class="tx">Épisode '+i+'</span></label>';
+ h+='</div><b style="display:block;margin-top:14px">Exercices pratiques réalisés</b>';
+ if(!v.ex.length)h+='<p class="mut">Aucun pour l’instant.</p>';
+ v.ex.forEach(function(x){h+=ED==="x:"+x.id?editRow(x.t):'<div class="it"><span class="tx">'+esc(x.t)+'<div class="mut">'+x.d.split("-").reverse().join("/")+'</div></span>'+acts("x:"+x.id)+'</div>'});
+ h+='<div class="add"><input type="text" id="vx" placeholder="Ex. : monter une pub de 15 secondes" aria-label="Exercice réalisé"><button class="btn" data-a="xa">Ajouter</button></div><b style="display:block;margin-top:14px">Compétences acquises</b>';
+ if(!v.sk.length)h+='<p class="mut">À remplir au fil de la formation.</p>';
+ v.sk.forEach(function(x){h+=ED==="s:"+x.id?editRow(x.t):'<div class="it"><span class="tx">'+esc(x.t)+'</span><button class="pill'+(x.s===2?' on':'')+'" data-a="skc" data-i="'+x.id+'">'+["À travailler","En cours","Acquise"][x.s]+'</button>'+acts("s:"+x.id)+'</div>'});
+ return h+'<div class="add"><input type="text" id="vs" placeholder="Ex. : couper et assembler des clips" aria-label="Compétence"><button class="btn" data-a="sa">Ajouter</button></div></div>'}
+function vCats(){var h=head("Mes domaines","Toute ma vie, au même endroit")+'<div class="grid" style="margin-top:14px">';
+ S.cats.forEach(function(c){var p=prog(c.id);h+='<button class="cat" data-a="sc" data-i="'+c.id+'" style="border-top-color:'+col(c.id)+(S.sel===c.id?';background:var(--soft)':'')+'"><span style="font-size:24px">'+c.e+'</span><b>'+esc(c.n)+'</b><span class="mut">'+p.d+'/'+p.t+'</span>'+bar(pc(p),col(c.id))+'</button>'});
+ if(S.cats.length<5)h+='<div class="cat empty"><b>＋ 5e domaine</b><div class="add" style="grid-template-columns:1fr"><input type="text" id="nc" placeholder="Nom" aria-label="Nom du domaine"><button class="btn" data-a="nc">Créer</button></div></div>';
+ h+='</div>';var c=cat(S.sel),p=prog(c.id);
+ h+=(ED==="c:"+c.id?editRow(c.n):'<div class="sp"><h2>'+c.e+' '+esc(c.n)+'</h2><span>'+acts("c:"+c.id,S.cats.length<2)+'</span></div>')+'<div class="card ctr">'+ring(p,col(c.id))+'<div><b>'+p.d+' faits sur '+p.t+'</b><div class="mut">année, mois et semaine réunis</div></div></div>';
+ if(c.id==="raf")h+='<div class="card"><b>Produits actuels</b><div class="pills" style="margin:8px 0"><span class="pill on">Soutien Rafahi ⭐ priorité</span><span class="pill">Soutien mastectomie</span><span class="pill">Pantoufles</span></div><div class="mut">Priorité actuelle : les soutiens-gorge. TikTok et WhatsApp.</div><div style="margin-top:12px"><a class="btn l" href="'+PRE+'" target="_blank" rel="noopener">📋 Précommandes mastectomie</a>'+linkBtn()+'</div></div>';
+ if(c.id==="org")h+='<div class="card"><b>Mon espace vie personnelle 2027</b><div class="mut">Maison, soin de moi, rappels et historique</div><div style="margin-top:10px"><a class="btn l" href="vie.html" target="_blank" rel="noopener">🌿 Ouvrir Vie personnelle</a></div></div>';if(c.id==="raf")h+=vidCard();if(c.id==="edu")h+='<div class="card"><b>Mon espace éducation 2027</b><div class="mut">Lectures, anglais, formations : léger et flexible</div><div style="margin-top:10px"><a class="btn l" href="education.html" target="_blank" rel="noopener">📚 Ouvrir Éducation</a></div></div>';if(c.id==="foi")h+='<div class="card"><b>Mon espace foi 2027</b><div class="mut">Prières, Coran, wird, Wazifa et adhkar</div><div style="margin-top:10px"><a class="btn l" href="foi.html" target="_blank" rel="noopener">🌙 Ouvrir Foi &amp; spiritualité</a></div></div>';
+ ["year","month"].forEach(function(lv){var l=S.goals.filter(function(g){return g.cat===c.id&&g.lvl===lv&&inScope(g)});h+='<div class="card"><b>'+(lv==="year"?"Objectifs annuels":"Objectifs du mois")+'</b>'+(l.length?l.map(grow).join(""):'<p class="mut">Espace libre à compléter.</p>')+addf(lv,"Ajouter un objectif",c.id)+'</div>'});
+ var m=S.miss.filter(function(x){return x.cat===c.id});h+='<div class="card"><b>Missions de la semaine</b>'+(m.length?m.map(function(x){if(ED==="m:"+x.id)return editRow(x.t,1);return '<div class="it"><span class="tx">'+esc(x.t)+(x.days?' <span class="mut">· '+x.days.map(function(d){return DN[d]}).join(", ")+'</span>':'')+'</span>'+acts("m:"+x.id)+'</div>'}).join(""):'<p class="mut">Espace libre à compléter.</p>')+addf("miss","Ajouter une mission",c.id)+'</div>';return h}
+function render(){var v={day:vDay,week:vWeek,month:vMonth,year:vYear,cats:vCats}[tab]();$("app").innerHTML=v;if(ED&&$("ed"))$("ed").focus();
+ $("nav").innerHTML=TABS.map(function(t){return '<button data-a="tab" data-i="'+t[0]+'"'+(tab===t[0]?' class="on" aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="ed"){var b=document.querySelector('[data-a="es"]');if(b)b.click()}});
+function uid(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)}
+document.addEventListener("change",function(e){var t=e.target,a=t.dataset&&t.dataset.a,i=t.dataset&&t.dataset.i;
+ if(t.id==="focus"){(S.days[TD]=S.days[TD]||{t:[]}).focus=t.value;save();return}
+ if(a==="tg"){var g=S.goals.filter(function(x){return x.id===i})[0];g.done=t.checked;if(t.checked)win("Objectif atteint : "+g.t+" 🎯")}
+ else if(a==="fd"){S.days[TD].fd=t.checked}
+ else if(a==="td"){S.days[TD].t[+i].d=t.checked}
+ else if(a==="tm"){wkd(i)[t.dataset.d]=t.checked}else if(a==="ve"){if(t.checked){S.vid.ep[i]=true;var c17=0;for(var z=1;z<=17;z++)if(S.vid.ep[z])c17++;if(c17===17)win("Formation montage vidéo terminée 🎬");else toast("Épisode "+i+" terminé 🎬")}else delete S.vid.ep[i]}else return;save();render()});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t||t.tagName==="INPUT")return;var a=t.dataset.a,i=t.dataset.i;
+ if(a!=="de")DL=null;if(a==="tab"){tab=i;ED=null;window.scrollTo(0,0)}
+ else if(a==="th"){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"}
+ else if(a==="tm"){var o=wkd(i);o[t.dataset.d]=!o[t.dataset.d]}
+ else if(a==="sp"){S.sales[MK]=n()+1;if(n()===50)win("50 soutiens vendus ce mois : objectif atteint 🛍️")}else if(a==="sm"){S.sales[MK]=Math.max(0,n()-1)}
+ else if(a==="sc"){S.sel=i}
+ else if(a==="dg"){S.goals=S.goals.filter(function(x){return x.id!==i})}
+ else if(a==="dm"){S.miss=S.miss.filter(function(x){return x.id!==i})}
+ else if(a==="dd"){S.days[TD].t.splice(+i,1)}
+ else if(a==="ed"){ED=t.dataset.k;var kk=ED.split(":");if(kk[0]==="m"){var mm=S.miss.filter(function(x){return x.id===kk[1]})[0];EDD=(mm.days||[]).slice()}}
+ else if(a==="edd"){var dv=+t.dataset.d,ix=EDD.indexOf(dv),ev=$("ed").value;if(ix>-1)EDD.splice(ix,1);else EDD.push(dv);render();$("ed").value=ev;return}
+ else if(a==="ec"){ED=null}
+ else if(a==="es"){var v2=$("ed").value.trim(),k2=ED.split(":"),i2=k2[1];if(v2){if(k2[0]==="g")S.goals.forEach(function(x){if(x.id===i2)x.t=v2});else if(k2[0]==="m")S.miss.forEach(function(x){if(x.id===i2){x.t=v2;if(EDD.length)x.days=EDD.slice().sort(function(p,q){return (p+6)%7-(q+6)%7});else delete x.days}});else if(k2[0]==="t")S.days[TD].t[+i2].t=v2;else if(k2[0]==="x")S.vid.ex.forEach(function(x){if(x.id===i2)x.t=v2});else if(k2[0]==="s")S.vid.sk.forEach(function(x){if(x.id===i2)x.t=v2});else if(k2[0]==="c")S.cats.forEach(function(x){if(x.id===i2)x.n=v2})}ED=null}
+ else if(a==="de"){var k3=t.dataset.k;if(DL!==k3){DL=k3;render();return}DL=null;var q3=k3.split(":"),d3=q3[1];if(q3[0]==="g")S.goals=S.goals.filter(function(x){return x.id!==d3});else if(q3[0]==="m")S.miss=S.miss.filter(function(x){return x.id!==d3});else if(q3[0]==="t")S.days[TD].t.splice(+d3,1);else if(q3[0]==="x")S.vid.ex=S.vid.ex.filter(function(x){return x.id!==d3});else if(q3[0]==="s")S.vid.sk=S.vid.sk.filter(function(x){return x.id!==d3});else if(q3[0]==="c"){S.goals=S.goals.filter(function(x){return x.cat!==d3});S.miss=S.miss.filter(function(x){return x.cat!==d3});S.cats=S.cats.filter(function(x){return x.id!==d3});S.sel=S.cats[0].id}}
+ else if(a==="xa"){var vv=$("vx").value.trim();if(!vv)return;S.vid.ex.unshift({id:uid(),t:vv,d:TD})}
+ else if(a==="sa"){var vs=$("vs").value.trim();if(!vs)return;S.vid.sk.push({id:uid(),t:vs,s:0})}
+ else if(a==="skc"){S.vid.sk.forEach(function(x){if(x.id===i)x.s=(x.s+1)%3})}
+ else if(a==="sl"){var u=$("lk").value.trim();if(/^https?:\/\//.test(u))S.link=u;else return}
+ else if(a==="ul"){S.link=""}
+ else if(a==="nc"){var nm=$("nc").value.trim();if(!nm)return;S.cats.push({id:uid(),n:nm,e:"✨"})}
+ else if(a==="add"){var l=t.dataset.l,v=$("in-"+l).value.trim();if(!v)return;var s=$("se-"+l),c=s?s.value:S.sel;
+  if(l==="day"){var d=S.days[TD]=S.days[TD]||{focus:"",fd:false,t:[]};d.t.push({t:v,cat:c,d:false})}
+  else if(l==="miss")S.miss.push({id:uid(),cat:c,t:v})
+  else S.goals.push({id:uid(),cat:c,lvl:l,t:v,own:true,m:l==="month"?MK:undefined})}
+ else return;save();render()});
+render();
+</script>
+</body>
+</html>

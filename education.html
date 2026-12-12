@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Éducation et développement 2027</title>
+<meta name="claude:search" content="Suivi léger et flexible des apprentissages en 2027 : lectures de développement personnel et de spiritualité avec progression par page, formation en ligne en 30 jours, anglais, historique de lectures plaisir terminées et formations prévues. Aucun calendrier imposé. Tons chauds et dorés.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe2;--card:#fffbf2;--ink:#33291c;--mute:#85765f;--line:#e8dcc4;--acc:#a57624;--onacc:#fff;--soft:#efe4cc}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16120c;--card:#211b12;--ink:#f4ead8;--mute:#b5a58a;--line:#3a3022;--acc:#e3be6a;--onacc:#241a08;--soft:#2c2418}}
+:root[data-theme="dark"]{--bg:#16120c;--card:#211b12;--ink:#f4ead8;--mute:#b5a58a;--line:#3a3022;--acc:#e3be6a;--onacc:#241a08;--soft:#2c2418}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nunito Sans",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:18px 16px 60px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}h1{font-size:30px;line-height:1.05}h2{font-size:23px;margin:26px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sub{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 12px}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.mut{color:var(--mute);font-size:13px}.sp{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);min-height:46px}.it:last-child{border:0}
+label.it{cursor:pointer}.it input{position:absolute;opacity:0}.bx{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.it input:checked+.bx{background:var(--acc);border-color:var(--acc)}.it input:checked+.bx::after{content:"✓";color:var(--onacc);font-weight:700}
+.it input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:2px}.tx{flex:1}
+.x{background:none;border:0;color:var(--mute);font-size:19px;cursor:pointer;padding:4px 8px}
+.pill{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer;min-height:36px}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input{flex:1;min-width:110px}.add select{flex:1;min-width:110px}
+.btn{font:700 15px "Nunito Sans",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-block}.btn.l{background:var(--soft);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}.ed{padding:10px 0;border-bottom:1px solid var(--line)}
+.th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer}.back{color:var(--acc);font-size:14px;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:12px 18px;border-radius:99px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25);animation:tp 3.2s ease forwards;max-width:90vw;text-align:center}
+@keyframes tp{0%{opacity:0;transform:translate(-50%,12px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.fx{position:fixed;font-size:22px;pointer-events:none;z-index:19;animation:fx 1.6s ease-out forwards}
+@keyframes fx{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),-150px) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.toast{animation-duration:3.2s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="sync.js"></script>
+<script>
+var KEY="edu-2027-v1",MAIN="index.html";
+var ST3=["Prévue","En cours","Terminée"];
+function def(){return{bk:{hardy:{cur:"",tot:""},rouh:{cur:"",tot:""}},cr:{tot:30,done:{}},sess:[],
+ eng:[{id:"e1",t:"Duolingo",st:["À envisager","J’essaie","Je l’utilise"],s:0},{id:"e2",t:"Formation d’anglais en 2027",st:["À confirmer","Confirmée","En cours","Terminée"],s:0}],
+ forms:[{id:"f1",t:"Formation avec Aminata Ndaw Sall (2027)",st:ST3,s:0}],reads:[],lib:[]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}if(!S)S=def();if(!S.ty)S.ty=[];if(!S.lib){S.lib=[];(S.reads||[]).forEach(function(r){S.lib.push({id:r.id,t:r.t,a:r.a||"",ty:"Divertissement",s:2,d:r.d})})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){try{var e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},3300);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var E=["✨","🌸","🎉","🌙","💛"];for(var i=0;i<12;i++){var f=document.createElement("span");f.className="fx";f.textContent=E[i%5];f.style.left=(25+Math.random()*50)+"vw";f.style.bottom="140px";f.style.setProperty("--dx",(Math.random()*120-60)+"px");f.style.animationDelay=(i*60)+"ms";document.body.appendChild(f);setTimeout(function(x){x.remove()},2300,f)}}catch(e){}}
+function win(m){try{S.wins=S.wins||[];S.wins.unshift({d:TD,m:m});S.wins=S.wins.slice(0,40)}catch(e){}save();toast(m)}
+function wall(){var w=S.wins||[];return '<h2>🏆 Mes réussites</h2><div class="card">'+(w.length?w.slice(0,10).map(function(x){return '<div class="it"><span class="tx">'+esc(x.m)+'<div class="mut">'+x.d.split("-").reverse().join("/")+'</div></span></div>'}).join(""):'<p class="mut">Tes belles étapes apparaîtront ici.</p>')+'</div>'}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML.replace(/"/g,"&quot;")}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fd(s){return s.split("-").reverse().join("/")}
+var FT="Tous",FS="Tous",TB=["Religion","Développement personnel","Divertissement","Roman","Chronique","Histoire","Biographie","Éducation","Entrepreneuriat","Autre"],TY=TB.slice(),SL=["À lire","En cours","Lu"],TD=iso(new Date()),ED=null,DL=null,uid=function(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)};
+function bar(v){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,v))+'%"></i></div>'}
+function acts(k){return '<button class="x" data-a="ed" data-k="'+k+'" aria-label="Modifier">✎</button><button class="x" data-a="de" data-k="'+k+'" aria-label="Supprimer">'+(DL===k?'<span style="font-size:12px;color:var(--acc)">Supprimer ?</span>':'×')+'</button>'}
+function editRow(t){return '<div class="ed"><input type="text" id="ed" value="'+esc(t)+'" aria-label="Modifier"><div style="margin-top:8px"><button class="btn" data-a="es">Enregistrer</button> <button class="btn l" data-a="ec">Annuler</button></div></div>'}
+function book(k,title,sub){var b=S.bk[k],c=+b.cur||0,t=+b.tot||0,p=t?Math.min(100,Math.round(100*c/t)):0;
+ return '<div class="card"><b>'+title+'</b><div class="mut">'+sub+'</div><div class="add"><input type="number" min="0" data-a="bk" data-i="'+k+'" data-f="cur" value="'+esc(b.cur)+'" placeholder="Page atteinte" aria-label="Page atteinte"><input type="number" min="1" data-a="bk" data-i="'+k+'" data-f="tot" value="'+esc(b.tot)+'" placeholder="Total de pages" aria-label="Total de pages"></div>'
+ +(t?bar(p)+'<div class="mut">'+p+'% · '+Math.max(0,t-c)+' pages restantes</div>':'<div class="mut" style="margin-top:8px">Renseigne ta page et le total pour voir ta progression.</div>')+'</div>'}
+function list(l,ph){var h='<div class="card">';if(!S[l].length)h+='<p class="mut">Rien pour l’instant.</p>';
+ S[l].forEach(function(x){var k="l:"+l+":"+x.id;if(ED===k){h+=editRow(x.t);return}
+  h+='<div class="it"><span class="tx">'+esc(x.t)+'</span><button class="pill'+(x.s===x.st.length-1?' on':'')+'" data-a="lc" data-l="'+l+'" data-i="'+x.id+'">'+x.st[x.s]+'</button>'+acts(k)+'</div>'});
+ return h+'<div class="add"><input type="text" id="in-'+l+'" placeholder="'+ph+'" aria-label="'+ph+'"><button class="btn" data-a="la" data-l="'+l+'">Ajouter</button></div></div>'}
+function types(){return TB.slice(0,-1).concat(S.ty,["Autre"])}
+function libHtml(){TY=types();var L=S.lib,lus=L.filter(function(x){return x.s===2}),h='<h2>📚 Ma bibliothèque</h2><div class="card"><div class="sp"><b>'+L.length+' livre(s)</b><span class="mut">'+lus.length+' lu(s) · '+L.filter(function(x){return x.s===1}).length+' en cours</span></div>';
+ if(lus.length)h+='<div class="mut" style="margin-top:4px">Lus : '+TY.map(function(y){var n=lus.filter(function(x){return x.ty===y}).length;return n?y+' '+n:''}).filter(Boolean).join(' · ')+'</div>';
+ h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+["Tous"].concat(TY).map(function(y){return '<button class="pill'+(FT===y?' on':'')+'" data-a="ft" data-i="'+y+'">'+y+'</button>'}).join("")+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px">'+["Tous"].concat(SL).map(function(y){return '<button class="pill'+(FS===y?' on':'')+'" data-a="fs" data-i="'+y+'">'+y+'</button>'}).join("")+'</div>';
+ var sh=L.filter(function(x){return(FT==="Tous"||x.ty===FT)&&(FS==="Tous"||SL[x.s]===FS)});
+ if(!sh.length)h+='<p class="mut">'+(L.length?'Aucun livre pour ce filtre.':'Ta bibliothèque est vide. Ajoute ton premier livre ci-dessous.')+'</p>';
+ sh.slice().reverse().forEach(function(x){var k="l:lib:"+x.id;if(ED===k){h+=editRow(x.t);return}h+='<div class="it"><span class="tx"><b>'+esc(x.t)+'</b><div class="mut">'+(x.a?esc(x.a)+' · ':'')+esc(x.ty)+(x.s===2&&x.d?' · lu le '+fd(x.d):'')+'</div></span><button class="pill'+(x.s===2?' on':'')+'" data-a="bs" data-i="'+x.id+'">'+SL[x.s]+'</button>'+acts(k)+'</div>'});
+ return h+'<div style="margin-top:14px"><b>Ajouter un livre</b></div><div class="add"><input type="text" id="lt" placeholder="Titre" aria-label="Titre"><input type="text" id="lau" placeholder="Auteur (facultatif)" aria-label="Auteur"></div><div class="add"><select id="lty" aria-label="Type">'+TY.map(function(y){return '<option>'+y+'</option>'}).join("")+'</select><select id="lst" aria-label="Statut">'+SL.map(function(y,i){return '<option value="'+i+'">'+y+'</option>'}).join("")+'</select><button class="btn" data-a="lb">Ajouter</button></div><div class="add"><input type="text" id="nty" placeholder="Créer un nouveau type" aria-label="Nouveau type"><button class="btn l" data-a="nt">Ajouter le type</button></div>'+(S.ty.length?'<div class="mut" style="margin-top:8px">Mes types : '+S.ty.map(function(y){var u=L.some(function(x){return x.ty===y});return esc(y)+(u?'':'<button class="x" style="font-size:15px;padding:0 6px" data-a="dty" data-i="'+esc(y)+'" aria-label="Supprimer le type">×</button>')}).join(' · ')+'</div>':'')+'</div>'}
+function render(){var c=S.cr,dn=0,i;for(i=1;i<=c.tot;i++)if(c.done[i])dn++;
+ var n=S.sess,last=n[n.length-1],nb=n.filter(function(x){return x.k==="b"}).length;
+ var h='<div class="top"><div><a class="back" href="'+MAIN+'" target="_blank" rel="noopener">← Tableau de bord</a><h1>Éducation 📚</h1><p class="sub">Apprendre à mon rythme · 2027<br>Léger et flexible : aucune obligation quotidienne.</p></div><button class="th" data-a="th" aria-label="Thème">◐</button></div>';
+ h+='<h2>🌱 Développement personnel</h2><div class="card"><b>Alterner livre et formation</b><div class="mut" style="margin:4px 0 10px">'+(last?'Dernière session : '+(last.k==="b"?'📖 le livre':'🎓 la formation')+' le '+fd(last.d)+'. Au tour de '+(last.k==="b"?'la formation.':'le livre.'):'Aucune session enregistrée.')+'</div><button class="btn l" data-a="sx" data-i="b">📖 J’ai lu le livre</button> <button class="btn l" data-a="sx" data-i="c">🎓 J’ai suivi la formation</button>'
+ +'<div class="mut" style="margin-top:10px">'+nb+' session(s) livre · '+(n.length-nb)+' session(s) formation'+(n.length?' · <button class="x" style="font-size:13px;padding:0" data-a="su">annuler la dernière</button>':'')+'</div></div>';
+ h+=book("hardy","📖 Livre de Darren Hardy","Je reprends là où je me suis arrêtée.");
+ h+='<div class="card"><b>🎓 Formation « 30 jours pour changer ta vie »</b><div class="sp" style="margin-top:6px"><span class="mut">'+dn+' / '+c.tot+' jours terminés</span><span class="mut">nombre de jours : <input type="number" min="1" max="99" data-a="crt" value="'+c.tot+'" aria-label="Nombre de jours" style="width:70px;padding:6px 8px"></span></div>'+bar(c.tot?100*dn/c.tot:0)+'<div class="grid3" style="margin-top:6px">';
+ for(i=1;i<=c.tot;i++)h+='<label class="it" style="border:0;padding:7px 2px"><input type="checkbox" data-a="ce" data-i="'+i+'"'+(c.done[i]?' checked':'')+'><span class="bx"></span><span class="tx">Jour '+i+'</span></label>';
+ h+='</div></div>';
+ h+='<h2>🌙 Religion et spiritualité</h2>'+book("rouh","📘 Rouh al Adab · Baye Niass","Suivi de lecture simple.");
+ h+='<h2>🇬🇧 Anglais</h2>'+list("eng","Ajouter une piste (appli, cours…)");
+ h+=libHtml();
+ 
+ 
+ h+='<h2>🎓 Formations</h2>'+list("forms","Ajouter une formation")+wall();$("app").innerHTML=h}
+function acte(){ }
+document.addEventListener("change",function(e){var t=e.target,a=t.dataset&&t.dataset.a,i=t.dataset&&t.dataset.i;
+ if(a==="bk"){S.bk[i][t.dataset.f]=t.value;var bb=S.bk[i];if(+bb.tot>0&&+bb.cur>=+bb.tot)win("Livre terminé, bravo 🎉")}else if(a==="ce"){if(t.checked){S.cr.done[i]=true;var n2=0;for(var q=1;q<=S.cr.tot;q++)if(S.cr.done[q])n2++;if(n2===S.cr.tot)win("Formation terminée, bravo ! 🎓")}else delete S.cr.done[i]}
+ else if(a==="crt"){S.cr.tot=Math.max(1,Math.min(99,parseInt(t.value,10)||30))}else return;save();render()});
+function find(k){var p=k.split(":");return{l:p[1],id:p[2]}}
+document.addEventListener("click",function(e){var t=e.target.closest("button[data-a]");if(!t)return;var a=t.dataset.a,i=t.dataset.i,l=t.dataset.l,v,o;
+ if(a!=="de")DL=null;
+ if(a==="th"){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark";return}
+ else if(a==="sx"){S.sess.push({k:i,d:TD})}else if(a==="su"){S.sess.pop()}
+ else if(a==="lc"){S[l].forEach(function(x){if(x.id===i){x.s=(x.s+1)%x.st.length;if(l==="forms"&&x.s===x.st.length-1)win("Formation terminée : "+x.t+" 🎓")}})}
+ else if(a==="la"){v=$("in-"+l).value.trim();if(!v)return;S[l].push({id:uid(),t:v,st:ST3,s:0})}
+ else if(a==="ra"){v=$("rt").value.trim();if(!v)return;S.reads.push({id:uid(),t:v,a:$("ra").value.trim(),d:TD})}
+ else if(a==="nt"){v=$("nty").value.trim();if(!v)return;if(types().some(function(y){return y.toLowerCase()===v.toLowerCase()}))return;S.ty.push(v)}else if(a==="dty"){S.ty=S.ty.filter(function(y){return y!==i})}
+ else if(a==="ft"){FT=i}else if(a==="fs"){FS=i}
+ else if(a==="bs"){S.lib.forEach(function(x){if(x.id===i){x.s=(x.s+1)%3;x.d=x.s===2?TD:"";if(x.s===2)win("Livre terminé : "+x.t+" 📚")}})}
+ else if(a==="lb"){v=$("lt").value.trim();if(!v)return;var s2=+$("lst").value;S.lib.push({id:uid(),t:v,a:$("lau").value.trim(),ty:$("lty").value,s:s2,d:s2===2?TD:""});if(s2===2)win("Livre terminé : "+v+" 📚")}
+ else if(a==="ed"){ED=t.dataset.k}else if(a==="ec"){ED=null}
+ else if(a==="es"){v=$("ed").value.trim();o=find(ED);if(v)S[o.l].forEach(function(x){if(x.id===o.id)x.t=v});ED=null}
+ else if(a==="de"){var k=t.dataset.k;if(DL!==k){DL=k;render();return}DL=null;o=find(k);S[o.l]=S[o.l].filter(function(x){return x.id!==o.id})}
+ else return;save();render()});
+render();
+</script>
+</body>
+</html>
