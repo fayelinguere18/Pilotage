@@ -116,7 +116,7 @@ function hello(tasks,dd){var P=["Une petite chose à la fois suffit.","La régul
 function vDay(){var a=all(),dd=S.days[TD]=S.days[TD]||{focus:"",fd:false,t:[]},tasks=[];
  S.miss.forEach(function(m){if(m.days&&m.days.indexOf(dow)>-1)tasks.push({m:m,done:!!wkd(m.id)[dow]})});
  var dn=tasks.filter(function(x){return x.done}).length+dd.t.filter(function(x){return x.d}).length+(dd.fd?1:0),tt=tasks.length+dd.t.length+1,tp={d:dn,t:tt};
- var h=head("Bonjour 🌿",DN[dow]+" "+now.getDate()+" "+MN[now.getMonth()]);h+=hello(tasks,dd);
+ var h=head("Bonjour 🌿",DN[dow]+" "+now.getDate()+" "+MN[now.getMonth()]);h+=hello(tasks,dd);h+='<a class="btn" href="jour.html" style="display:block;text-align:center;text-decoration:none;margin:0 0 12px;padding:14px">🌅 Ouvrir Mon jour : ce que je fais maintenant</a>';
  h+='<div class="card ctr">'+ring(tp)+'<div><b>Ma journée</b><div class="mut">'+dn+' sur '+tt+' faits</div></div><div style="margin-left:auto;text-align:right"><b>'+pc(a)+'%</b><div class="mut">semaine + objectifs</div></div></div>';
  h+='<h2>Exercice du jour</h2><div class="card"><input type="text" id="focus" placeholder="Mon exercice du jour…" value="'+esc(dd.focus)+'" aria-label="Exercice du jour"><label class="it"><input type="checkbox" data-a="fd"'+(dd.fd?' checked':'')+'><span class="bx"></span><span class="tx">Exercice fait</span></label></div>';
  h+='<h2>À faire aujourd’hui</h2><div class="card">';
