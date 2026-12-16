@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon jour</title>
+<meta name="claude:search" content="Planning personnel heure par heure : ce que je dois faire maintenant et ensuite, la journée en blocs horaires du matin au soir avec cases à cocher, la vue de demain et de la semaine, tâches de la maison du jour. Blocs modifiables. Tons chauds.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7efe7;--card:#fffaf4;--ink:#38271f;--mute:#85705f;--line:#ead9c9;--acc:#b0583a;--onacc:#fff;--soft:#f0e1d3}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1210;--card:#251a16;--ink:#f5e8de;--mute:#b79f90;--line:#3b2b25;--acc:#e3a27c;--onacc:#2a1409;--soft:#2f221d}}
+:root[data-theme="dark"]{--bg:#1a1210;--card:#251a16;--ink:#f5e8de;--mute:#b79f90;--line:#3b2b25;--acc:#e3a27c;--onacc:#2a1409;--soft:#2f221d}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 "Nunito Sans",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:16px 16px 60px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}h1{font-size:30px;line-height:1.05}h2{font-size:21px;margin:18px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sub{color:var(--mute);font-size:14px;margin:2px 0 10px;text-transform:capitalize}
+.back{color:var(--acc);font-size:14px;text-decoration:none}.mut{color:var(--mute);font-size:13px}
+.seg{display:flex;gap:6px;margin:0 0 12px}.seg button,.pill,.btn{font:inherit;cursor:pointer}
+.seg button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:600;font-size:14px}.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.hero{background:var(--acc);color:var(--onacc);border-radius:20px;padding:16px 18px;margin:0 0 12px}.hero small{opacity:.85;font-size:13px}.hero b{display:block;font-size:22px;line-height:1.2;margin:2px 0 6px}
+.hbar{height:6px;background:rgba(255,255,255,.35);border-radius:9px;overflow:hidden;margin:8px 0 6px}.hbar i{display:block;height:100%;background:var(--onacc);border-radius:9px}
+.nx{font-size:14px;opacity:.95;border-top:1px solid rgba(255,255,255,.3);padding-top:8px;margin-top:8px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:0 0 6px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:14px;min-height:54px}
+.row.now{border-color:var(--acc);border-left-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.row.dn .ti{text-decoration:line-through;color:var(--mute)}
+.tm{width:58px;flex:none;font-size:13px;color:var(--mute);font-weight:600;line-height:1.25}.ti{flex:1;min-width:0}
+.row input[type=checkbox]{position:absolute;opacity:0}.bx{width:28px;height:28px;border-radius:9px;border:2px solid var(--line);flex:none;display:grid;place-items:center;cursor:pointer}
+.row input:checked+.bx{background:var(--acc);border-color:var(--acc)}.row input:checked+.bx::after{content:"✓";color:var(--onacc);font-weight:700}
+.row input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:2px}
+.sec{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 2px 6px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px}
+.x{background:none;border:0;color:var(--mute);font-size:19px;cursor:pointer;padding:4px 8px}
+input[type=text],input[type=time]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.ed{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1}.ed input[type=text]{flex:1;min-width:120px}.ed input[type=time]{width:104px}
+.btn{background:var(--acc);color:var(--onacc);border:0;border-radius:12px;padding:10px 14px;font-weight:700}.btn.l{background:var(--soft);color:var(--ink)}
+.th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chip{background:var(--soft);border-radius:99px;padding:5px 11px;font-size:13px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wd{display:flex;justify-content:space-between;gap:8px}.wd b{text-transform:capitalize}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="sync.js"></script>
+<script>
+var KEY="jour-2027-v1",MAIN="index.html",VIE="vie.html";
+var DN=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var CC={s:"#6f9a7a",a:"#d1a24a",m:"#c47a54",r:"#d9708c",p:"#a89a8a",t:"#7f77c9"};
+function B(id,s,e,t,c){return{id:id,s:s,e:e,t:t,c:c}}
+function def(){return{blocks:[B("b1","05:00","05:30","Wird du matin","s"),B("b2","05:30","07:30","Coran : lecture et mémorisation","s"),B("b3","07:30","08:30","Apprentissage (Wazifa actuellement)","a"),B("b4","08:30","09:30","Formation en IA","a"),B("b5","09:30","10:30","Nettoyage","m"),B("b6","10:30","11:00","Petit-déjeuner","p"),B("b7","11:00","13:00","Rafahi / Commerce","r"),B("b8","13:00","14:00","Pause","p"),B("b9","14:00","17:00","Rafahi / Commerce","r"),B("b10","17:00","","Activité thématique","t"),B("b11","","","Temps libre si je le souhaite","p"),B("b12","","","Wird Wazifa après Timis","s"),B("b13","","","Préparation du lendemain","m")],theme:{},done:{},extra:{}}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}if(!S)S=def();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML.replace(/"/g,"&quot;")}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pd(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function addD(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function mn(t){return t?(+t.slice(0,2))*60+(+t.slice(3,5)):null}
+function hm(t){return t?t.slice(0,2)+"h"+t.slice(3,5):""}
+var TD=iso(new Date()),D=TD,view="day",EDIT=false,uid=function(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)};
+function vieTasks(date){try{var v=JSON.parse(localStorage.getItem("vie-2027-v1")||"null");if(!v||!v.tasks)return null;return v.tasks.filter(function(x){return x.next&&(x.next===date||(date===TD&&x.next<TD))})}catch(e){return null}}
+function items(date){var wd=pd(date).getDay(),l=S.blocks.map(function(b){var t=b.t;if(b.t==="Activité thématique")t=S.theme[wd]?"Activité thématique : "+S.theme[wd]:"Activité thématique (à choisir)";return{id:b.id,s:b.s,e:b.e,t:t,c:b.c,own:b.t}});
+ (S.extra[date]||[]).forEach(function(x){l.push({id:x.id,s:x.s,e:x.e,t:x.t,c:"p",ex:1})});
+ return l.map(function(x,i){x.i=i;return x}).sort(function(a,b){var A=mn(a.s),B2=mn(b.s);if(A==null&&B2==null)return a.i-b.i;if(A==null)return 1;if(B2==null)return -1;return A-B2||a.i-b.i})}
+function isDone(date,id){return !!(S.done[date]&&S.done[date][id])}
+function hero(l){var n=new Date(),m=n.getHours()*60+n.getMinutes(),cur=null,nxt=null;
+ l.forEach(function(x){var s=mn(x.s),e=mn(x.e);if(s==null||isDone(TD,x.id))return;if(e!=null&&s<=m&&m<e)cur=cur||x;else if(s>m)nxt=nxt||x});
+ var h='<div class="hero">';
+ if(cur){var s=mn(cur.s),e=mn(cur.e),r=e-m,p=Math.round(100*(m-s)/(e-s));h+='<small>Maintenant</small><b>'+esc(cur.t)+'</b><small>'+hm(cur.s)+' – '+hm(cur.e)+' · encore '+(r>=60?Math.floor(r/60)+" h "+(r%60?r%60+" min":""):r+" min")+'</small><div class="hbar"><i style="width:'+p+'%"></i></div>'}
+ else if(nxt){var d=mn(nxt.s)-m;h+='<small>Prochain bloc</small><b>'+esc(nxt.t)+'</b><small>à '+hm(nxt.s)+' · dans '+(d>=60?Math.floor(d/60)+" h "+(d%60?d%60+" min":""):d+" min")+'</small>'}
+ else{var u=l.filter(function(x){return !x.s&&!isDone(TD,x.id)})[0];h+=u?'<small>Pour ce soir</small><b>'+esc(u.t)+'</b>':'<small>Bravo</small><b>Ta journée est faite 🌙</b>'}
+ if(cur&&nxt)h+='<div class="nx">Ensuite : '+hm(nxt.s)+' · '+esc(nxt.t)+'</div>';return h+'</div>'}
+function row(date,x,now){var k="b:"+x.id;
+ if(EDIT&&!x.ex)return '<div class="row" style="--c:'+CC[x.c]+'"><div class="ed"><input type="time" data-f="s" data-i="'+x.id+'" value="'+(x.s||"")+'" aria-label="Début"><input type="time" data-f="e" data-i="'+x.id+'" value="'+(x.e||"")+'" aria-label="Fin"><input type="text" data-f="t" data-i="'+x.id+'" value="'+esc(x.own)+'" aria-label="Titre"></div><button class="x" data-a="db" data-i="'+x.id+'" aria-label="Supprimer">×</button></div>';
+ var t=x.s?hm(x.s)+(x.e?"<br>"+hm(x.e):""):"Le soir",dn=isDone(date,x.id);
+ return '<div class="row'+(dn?' dn':'')+(now?' now':'')+'" style="--c:'+CC[x.c]+'"><span class="tm">'+t+'</span><span class="ti">'+esc(x.t)+'</span><label style="display:flex"><input type="checkbox" data-a="ck" data-i="'+x.id+'"'+(dn?' checked':'')+'><span class="bx"></span></label>'+(x.ex?'<button class="x" data-a="dx" data-i="'+x.id+'" aria-label="Supprimer">×</button>':'')+'</div>'}
+function tasks(date){var t=vieTasks(date);if(!t||!t.length)return '';return '<div class="sec">Maison et soin de moi</div><div class="card"><div class="mut">À cocher dans Vie personnelle</div><div class="chips">'+t.map(function(x){return '<span class="chip">'+esc(x.t)+(x.next<date?" · en retard":"")+'</span>'}).join("")+'</div><p style="margin:10px 0 0"><a class="back" href="'+VIE+'">Ouvrir Vie personnelle →</a></p></div>'}
+function vDay(){var dt=pd(D),l=items(D),h='',n=new Date(),m=n.getHours()*60+n.getMinutes();
+ if(D===TD)h+=hero(l);
+ h+='<div class="sec">'+(D===TD?"Ma journée":"Au programme")+'</div>';
+ l.forEach(function(x){var s=mn(x.s),e=mn(x.e);h+=row(D,x,D===TD&&s!=null&&e!=null&&s<=m&&m<e&&!isDone(D,x.id))});
+ if(EDIT){h+='<div class="card"><b>Ajouter un bloc</b><div class="ed" style="margin-top:8px"><input type="time" id="as" aria-label="Début"><input type="time" id="ae" aria-label="Fin"><input type="text" id="at" placeholder="Ex. : rendez-vous" aria-label="Titre"></div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="ab">Pour tous les jours</button><button class="btn l" data-a="ax">Seulement ce jour</button></div></div><div class="card"><b>Activité thématique de l’après-midi</b><div class="mut">Un thème par jour de la semaine</div>'+[1,2,3,4,5,6,0].map(function(w){return '<div class="ed" style="margin-top:6px"><span style="width:84px">'+DN[w]+'</span><input type="text" data-f="th" data-i="'+w+'" value="'+esc(S.theme[w]||"")+'" placeholder="À choisir" aria-label="Thème '+DN[w]+'"></div>'}).join("")+'</div>'}
+ else if(!l.length)h+='<div class="card mut">Rien de prévu.</div>';
+ return h+tasks(D)}
+function vWeek(){var h='<div class="sec">Ma semaine</div>';for(var i=0;i<7;i++){var d=addD(TD,i),w=pd(d).getDay(),ex=(S.extra[d]||[]).length,t=vieTasks(d);
+ h+='<div class="card"><div class="wd"><b>'+DN[w]+' '+pd(d).getDate()+'</b><button class="pill" data-a="go" data-i="'+d+'" style="background:var(--soft);border:0;border-radius:99px;padding:5px 12px;color:var(--ink)">Voir</button></div><div class="mut">'+(S.theme[w]?"Après-midi : "+esc(S.theme[w]):"Après-midi : à choisir")+(ex?" · "+ex+" ajout(s)":"")+'</div>'+(t&&t.length?'<div class="chips">'+t.map(function(x){return '<span class="chip">'+esc(x.t)+'</span>'}).join("")+'</div>':'')+'</div>'}return h}
+function render(){var dt=pd(D),h='<div class="top"><div><a class="back" href="'+MAIN+'">← Tableau de bord</a><h1>Mon jour</h1><p class="sub">'+DN[dt.getDay()]+' '+dt.getDate()+' '+MS[dt.getMonth()]+'</p></div><button class="th" data-a="th" aria-label="Thème">◐</button></div>';
+ h+='<div class="seg"><button data-a="go" data-i="'+TD+'" class="'+(view==="day"&&D===TD?"on":"")+'">Aujourd’hui</button><button data-a="go" data-i="'+addD(TD,1)+'" class="'+(view==="day"&&D===addD(TD,1)?"on":"")+'">Demain</button><button data-a="wk" class="'+(view==="week"?"on":"")+'">Semaine</button></div>';
+ h+=view==="week"?vWeek():vDay();
+ h+='<p style="text-align:center;margin-top:16px"><button class="btn l" data-a="ed">'+(EDIT?"Terminer les modifications":"✎ Modifier mes blocs")+'</button></p>';
+ $("app").innerHTML=h}
+document.addEventListener("change",function(e){var t=e.target,a=t.dataset&&t.dataset.a,f=t.dataset&&t.dataset.f,i=t.dataset&&t.dataset.i;
+ if(a==="ck"){S.done[D]=S.done[D]||{};if(t.checked)S.done[D][i]=1;else delete S.done[D][i];save();render();return}
+ if(f==="th"){S.theme[i]=t.value.trim();save();return}
+ if(f){var b=S.blocks.filter(function(x){return x.id===i})[0];if(b){b[f]=t.value;save();}}});
+document.addEventListener("click",function(e){var t=e.target.closest("button[data-a]");if(!t)return;var a=t.dataset.a,i=t.dataset.i;
+ if(a==="th"){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark";return}
+ if(a==="go"){D=i;view="day"}else if(a==="wk"){view="week"}else if(a==="ed"){EDIT=!EDIT}
+ else if(a==="db"){S.blocks=S.blocks.filter(function(x){return x.id!==i})}
+ else if(a==="dx"){S.extra[D]=(S.extra[D]||[]).filter(function(x){return x.id!==i})}
+ else if(a==="ab"||a==="ax"){var v=$("at").value.trim();if(!v)return;var s=$("as").value,en=$("ae").value;if(a==="ab")S.blocks.push({id:uid(),s:s,e:en,t:v,c:"p"});else{S.extra[D]=S.extra[D]||[];S.extra[D].push({id:uid(),s:s,e:en,t:v})}}
+ else return;save();render()});
+render();setInterval(function(){var a=document.activeElement;if(EDIT||(a&&a.tagName==="INPUT"))return;if(D===TD&&view==="day")render()},60000);
+</script>
+</body>
+</html>
