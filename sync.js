@@ -1,7 +1,7 @@
 /* Synchronisation de tes pages avec ton serveur Cloudflare. */
 (function () {
   var API = "https://pilotage-sync.fayesokhnadiarra51.workers.dev";
-  var KEYS = ["pilotage-vie-v1", "foi-2027-v1", "edu-2027-v1", "vie-2027-v1"];
+  var KEYS = ["pilotage-vie-v1", "foi-2027-v1", "edu-2027-v1", "vie-2027-v1", "jour-2027-v1"];
   if (API.indexOf("TON-SERVEUR") > -1) return;
   var pass = localStorage.getItem("sync_pass");
   if (!pass) { pass = prompt("Mot de passe de synchronisation :"); if (pass) localStorage.setItem("sync_pass", pass); }
